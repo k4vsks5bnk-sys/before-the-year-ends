@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4e8e5">
+<meta name="theme-color" content="#f8e9e6">
 <title>Before the Year Ends ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gloock&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
@@ -83,7 +83,24 @@ function btyeFallback(img){
 .closing{background:radial-gradient(ellipse at 50% 28%,#4b4553,#34333d 66%)}
 .rv{opacity:0;translate:0 18px;transition:opacity .9s ease,translate .9s ease}.rv.in{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){.sticker{animation:none}.rv{opacity:1;translate:none;transition:none}}
-@media(max-width:760px){.sticker.s1{left:5%}.sticker.s2{right:2%}.nav{height:65px;padding:0 18px}.navlinks{gap:13px}.navlinks a{font-size:9px}.brand{font-size:17px}.hero{grid-template-columns:1fr;padding:62px 24px 25px;min-height:0}.hero-copy{max-width:100%}.hero h2{font-size:66px}.hero-art{min-height:420px;margin-top:8px}.hero-photo{width:min(310px,82%);height:370px}.backdrop-circle{width:290px;height:290px;right:4%;top:12%}.little-note{left:0;bottom:8%}.section{padding:72px 22px}.section-head{margin-bottom:35px}.letter-wrap{padding:38px 27px}.letter-wrap p{font-size:17px}.gallery-intro{display:block}.gallery-intro p{max-width:100%}.bb-label{font-size:14px}.bb-lid:after{border-width:3px}.stage{grid-template-columns:1fr;gap:30px;min-height:0}.stage .polaroid{width:min(300px,86%);margin:0 auto}.stage-copy{text-align:center}.newyear-art{grid-template-columns:1fr;gap:34px}.newyear-art .polaroid{width:min(320px,88%);margin:0 auto}.closing{padding:80px 22px}.closing:before{left:-10%;font-size:90px}.closing:after{right:-10%;font-size:90px}}
+/* ---- Palet pink: dominan blush + rose, merah/hijau hanya aksen ---- */
+:root{--paper:#f8e9e6;--paper2:#fff6f3;--rose:#c2677a;--line:#ecd5d0}
+body{background:#ecd9d6}
+#lock{background:linear-gradient(145deg,#f1cfd5,#fbeee9 55%,#f4d9de)}
+.hero:before{background:linear-gradient(115deg,#f5e0dc 0%,#f5e0dc 47%,#f1cdd6 100%)}.backdrop-circle{background:#f3c8d2}
+.section.alt{background-color:#f6dfe0;background-image:radial-gradient(#c2677a26 1.6px,transparent 1.8px)}
+.section.alt:before{background:radial-gradient(circle at 12px 0,#fff6f3 11px,transparent 12px) 0 0/24px 14px repeat-x}
+.mark{background:linear-gradient(transparent 60%,#f4aebd88 60%,#f4aebd88 92%,transparent 92%)}
+.bbox:nth-child(1){--c:#f6d3d6;--c2:#efbfc6;--r:#b9475b}.bbox:nth-child(2){--c:#f0b9c6;--c2:#e8a3b4;--r:#66796b}.bbox:nth-child(3){--c:#e8c5dc;--c2:#dcaecb;--r:#b9475b}
+.sticker.s3{color:#e7a3b3}
+.env-body{background:#f8e6e1}.env-front{background:#f1d5d3}.env-flap{background:#ecc9cb}
+.hero-photo:before,.polaroid:before,.letter-wrap:after,.newyear-art .polaroid:before{background:repeating-linear-gradient(135deg,#f2a9ba99 0 7px,#fff7f3aa 7px 14px)}
+.polaroid img,.bb-thumb img{mix-blend-mode:multiply}
+.closing{background:radial-gradient(ellipse at 50% 28%,#5a4452,#3a2f3b 66%)}.footer{background:#2d2430}
+.ny-stack{position:relative;padding-bottom:64px}
+.polaroid.sm{position:absolute;width:46%;padding:7px 7px 30px;z-index:3;margin:0}.polaroid.sm .cap{font-size:14px;bottom:8px}.polaroid.sm:before{width:52px;height:18px;margin-left:-26px;top:-9px}
+.polaroid.p4{right:-8%;bottom:0;transform:rotate(5deg)}.polaroid.p2{left:-9%;bottom:-14px;width:36%;transform:rotate(-6deg);z-index:4}
+@media(max-width:760px){.sticker.s1{left:5%}.sticker.s2{right:2%}.nav{height:65px;padding:0 18px}.navlinks{gap:13px}.navlinks a{font-size:9px}.brand{font-size:17px}.hero{grid-template-columns:1fr;padding:62px 24px 25px;min-height:0}.hero-copy{max-width:100%}.hero h2{font-size:66px}.hero-art{min-height:420px;margin-top:8px}.hero-photo{width:min(310px,82%);height:370px}.backdrop-circle{width:290px;height:290px;right:4%;top:12%}.little-note{left:0;bottom:8%}.section{padding:72px 22px}.section-head{margin-bottom:35px}.letter-wrap{padding:38px 27px}.letter-wrap p{font-size:17px}.gallery-intro{display:block}.gallery-intro p{max-width:100%}.bb-label{font-size:14px}.bb-lid:after{border-width:3px}.stage{grid-template-columns:1fr;gap:30px;min-height:0}.stage .polaroid{width:min(300px,86%);margin:0 auto}.stage-copy{text-align:center}.newyear-art{grid-template-columns:1fr;gap:34px}.ny-stack{width:min(310px,84%);margin:0 auto}.closing{padding:80px 22px}.closing:before{left:-10%;font-size:90px}.closing:after{right:-10%;font-size:90px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snowflake{display:none}.bbox.shaking .bb-art,.spark{animation:none}.letter-wrap.show,.letter-wrap.show p,.stage.swap>*{animation:none}.env-sheet,.env-flap,.env-stage{transition:none}}
 </style>
 </head>
@@ -105,7 +122,7 @@ function btyeFallback(img){
 </div>
 <div class="stage" id="stage" aria-live="polite"><p class="stage-empty">pick one. there's no wrong choice ♡</p></div></section>
 
-<section class="section" id="newyear"><div class="section-head"><div class="script">turning a new page</div><h3>Hello, 2027</h3><p>A new year, a fresh little beginning.</p></div><div class="newyear-art"><figure class="polaroid"><img src="crybaby5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Crybaby in a red hood and sheer cape, standing on a pillow in a soft pink room with clouds" onerror="btyeFallback(this)"><figcaption class="cap">hello, 2027 ✳</figcaption></figure><div class="newyear-copy"><div class="script">a wish for the year ahead</div><h4>Good things are coming.</h4><p>Semoga tahun yang baru dipenuhi kesempatan baik, langkah yang lebih ringan, dan banyak hal yang berhasil kamu perjuangkan.</p><p>Semoga kamu selalu punya alasan untuk berharap, keberanian untuk mencoba, dan orang-orang baik di sepanjang perjalananmu.</p></div></div></section>
+<section class="section" id="newyear"><div class="section-head"><div class="script">turning a new page</div><h3>Hello, 2027</h3><p>A new year, a fresh little beginning.</p></div><div class="newyear-art"><div class="ny-stack"><figure class="polaroid"><img src="crybaby5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Crybaby in a red hood and sheer cape, standing on a pillow in a soft pink room with clouds" onerror="btyeFallback(this)"><figcaption class="cap">hello, 2027 ✳</figcaption></figure><figure class="polaroid sm p4"><img src="crybaby4.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Crybaby plush in a pink fluffy bunny-ear headband and tulle dress, being styled with makeup brushes on a pink background" onerror="btyeFallback(this)"><figcaption class="cap">pink season</figcaption></figure><figure class="polaroid sm p2"><img src="crybaby2.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Crybaby plush charm in a pink fluffy hood with a gold clip" onerror="btyeFallback(this)"><figcaption class="cap">soft &amp; sweet</figcaption></figure></div><div class="newyear-copy"><div class="script">a wish for the year ahead</div><h4>Good things are coming.</h4><p>Semoga tahun yang baru dipenuhi kesempatan baik, langkah yang lebih ringan, dan banyak hal yang berhasil kamu perjuangkan.</p><p>Semoga kamu selalu punya alasan untuk berharap, keberanian untuk mencoba, dan orang-orang baik di sepanjang perjalananmu.</p></div></div></section>
 <section class="closing"><div class="script">one last little wish ♡</div><h3>Some chapters end, but kindness can stay.</h3><p>Wishing you a gentle Christmas and a beautiful year ahead.</p><div style="font-size:26px;margin-top:25px">✳ &nbsp; ♡ &nbsp; ✳</div></section><footer class="footer">made with a little thought & lots of care · 2026 ♡</footer>
 </div>
 <div class="modal" id="modal"><div class="modal-card"><div class="envelope">✉</div><div class="script">a little surprise</div><h3>For you ♡</h3><p>Semoga kamu selalu menemukan hal-hal kecil yang membuat hari-harimu terasa lebih baik. Merry Christmas and Happy New Year!</p><button class="close" onclick="document.getElementById('modal').classList.remove('show')">close this note</button></div></div>
@@ -193,10 +210,10 @@ for(let i=0;i<15;i++){let s=document.createElement('span');s.className='snowflak
     try{
       try{await Promise.all([document.fonts.load('58px Gloock'),document.fonts.load('42px Kalam')]);}catch(e){}
       var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
-      var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f3e3e0');g.addColorStop(1,'#d9e2e6');x.fillStyle=g;x.fillRect(0,0,W,H);
+      var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f3e3e0');g.addColorStop(1,'#f0d0d8');x.fillStyle=g;x.fillRect(0,0,W,H);
       x.save();x.translate(W/2,470);x.rotate(-0.03);
       x.shadowColor='rgba(70,55,59,.25)';x.shadowBlur=50;x.shadowOffsetY=24;x.fillStyle='#fffaf4';x.fillRect(-350,-360,700,800);x.shadowColor='transparent';
-      if(imgEl.complete&&imgEl.naturalWidth>0){var s=Math.max(640/imgEl.naturalWidth,640/imgEl.naturalHeight),sw=640/s,sh=640/s;x.drawImage(imgEl,(imgEl.naturalWidth-sw)/2,(imgEl.naturalHeight-sh)/2,sw,sh,-320,-330,640,640);}else{x.fillStyle='#e8dfe6';x.fillRect(-320,-330,640,640);}
+      if(imgEl.complete&&imgEl.naturalWidth>0){var s=Math.max(640/imgEl.naturalWidth,640/imgEl.naturalHeight),sw=640/s,sh=640/s;x.globalCompositeOperation='multiply';x.drawImage(imgEl,(imgEl.naturalWidth-sw)/2,(imgEl.naturalHeight-sh)/2,sw,sh,-320,-330,640,640);x.globalCompositeOperation='source-over';}else{x.fillStyle='#e8dfe6';x.fillRect(-320,-330,640,640);}
       x.fillStyle='#74656a';x.font='42px Kalam, cursive';x.textAlign='center';x.fillText(it.cap,0,405);
       x.fillStyle='rgba(201,142,154,.6)';x.save();x.rotate(-0.07);x.fillRect(-45,-382,90,32);x.restore();
       x.restore();
