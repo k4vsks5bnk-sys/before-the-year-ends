@@ -25,7 +25,7 @@
   <input id="pass" type="password" placeholder="••••••••" autocomplete="off">
   <button onclick="unlock()">Open my little gift ♡</button>
   <p id="error" class="lock-error"></p>
-  <p class="lock-note">Preview lokal · Kunci ini hanya simulasi tampilan, belum merupakan autentikasi aman.</p>
+  <p class="lock-note">A little private place, made with care. ♡</p>
  </div>
 </div>
 <div class="site">
@@ -39,8 +39,79 @@
 </div>
 <div class="modal" id="modal"><div class="modal-card"><div class="envelope">💌</div><div class="script">a little surprise</div><h3>For you ♡</h3><p>Semoga kamu selalu menemukan hal-hal kecil yang membuat hari-harimu terasa lebih baik. Merry Christmas and Happy New Year!</p><button class="close" onclick="document.getElementById('modal').classList.remove('show')">close this note</button></div></div>
 <script>
-function unlock(){const v=document.getElementById('pass').value.trim();if(v.toLowerCase()==='winterwish'){document.getElementById('lock').style.display='none';document.getElementById('error').textContent='';}else{document.getElementById('error').textContent='Kode belum cocok. Coba kode demo: winterwish';}}
-document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+const BTYE_GATEWAY = 'https://izswewzehvfafiahuyzo.supabase.co/functions/v1/btye-gateway';
+const BTYE_SESSION_KEY = 'btye_session_token';
+
+function showSite(){
+  document.getElementById('lock').style.display='none';
+  document.getElementById('error').textContent='';
+}
+
+async function verifyExistingSession(){
+  const token = sessionStorage.getItem(BTYE_SESSION_KEY);
+  if(!token) return;
+  try{
+    const res = await fetch(BTYE_GATEWAY,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'verify',token})
+    });
+    if(!res.ok) throw new Error('Session check failed');
+    const data = await res.json();
+    if(data.authenticated) showSite();
+    else sessionStorage.removeItem(BTYE_SESSION_KEY);
+  }catch(err){
+    console.error('BTYE session verification failed:',err);
+    sessionStorage.removeItem(BTYE_SESSION_KEY);
+  }
+}
+
+async function unlock(){
+  const input = document.getElementById('pass');
+  const button = document.querySelector('.lock-card button');
+  const error = document.getElementById('error');
+  const code = input.value.trim();
+
+  if(!code){
+    error.textContent='Masukkan kode akses terlebih dahulu.';
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent='Opening your little gift...';
+  error.textContent='';
+
+  try{
+    const res = await fetch(BTYE_GATEWAY,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'login',code})
+    });
+    const data = await res.json();
+
+    if(!res.ok || !data.success || !data.token){
+      error.textContent = res.status===401
+        ? 'Kode akses belum cocok. Coba lagi, ya.'
+        : 'Belum bisa menghubungi pintu masuk. Coba beberapa saat lagi.';
+      return;
+    }
+
+    sessionStorage.setItem(BTYE_SESSION_KEY,data.token);
+    showSite();
+  }catch(err){
+    console.error('BTYE login failed:',err);
+    error.textContent='Koneksi belum berhasil. Periksa internet lalu coba lagi.';
+  }finally{
+    button.disabled=false;
+    button.textContent='Open my little gift ♡';
+  }
+}
+
+document.getElementById('pass').addEventListener('keydown',e=>{
+  if(e.key==='Enter') unlock();
+});
+
+verifyExistingSession();
 document.querySelectorAll('.primary').forEach(a=>a.addEventListener('click',()=>document.getElementById('modal').classList.add('show')));
 for(let i=0;i<24;i++){let s=document.createElement('span');s.className='snowflake';s.textContent=['✦','❄','·'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(8+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(8+Math.random()*13)+'px';document.body.appendChild(s)}
 </script>
