@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8e9e6">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b1426">
 <title>Before the Year Ends ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gloock&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
@@ -39,6 +39,32 @@ h1,h2{font:400 clamp(40px,11vw,68px)/1.15 Kalam;color:#a93f62;margin:0}h2{font-s
 .msg{min-height:40px;font:22px Kalam;margin:0}
 audio{width:min(330px,90vw)}audio[hidden]{display:none}
 #foto{width:min(360px,90vw);max-height:60vh;object-fit:contain;margin-top:18px;border:8px solid #fff;border-radius:6px}[hidden]{display:none!important}
+/* suasana malam */
+body{background:#2a0e1d;color:#ffe9ee}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 30%,#8c3458 0,#4d1731 45%,#1d0814 100%)}
+h1,h2{color:#ffd3de;text-shadow:0 0 24px #ff7fa877}
+.paper{color:#5a3442;box-shadow:0 0 60px #ff8fb055,0 25px 50px #0008}
+.photos figure,.row .btn.alt,.wrap{color:#8c3458}
+.pic{box-shadow:0 0 45px #ff8fb066}.env{box-shadow:0 0 55px #ff8fb066,0 25px 40px #0008}.env i{color:#c2557a}.env .seal{color:#fff}
+.btn{box-shadow:0 0 22px #ff6f9c55}
+.snow{position:fixed;top:-12px;border-radius:50%;background:#fff;pointer-events:none;z-index:30;animation:snow linear infinite}
+@keyframes snow{to{translate:var(--x) 108vh}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+.lock-card{color:#5a3442}.lock-card h1{color:#a93f62;text-shadow:none}.lock-card button{color:#fffaf4}
+
+/* nuansa malam romantis */
+html{background:#2a0e1c}body{color:#fbe3e9;background:radial-gradient(ellipse at 50% 30%,#7a2c4c,#3b1426 60%,#210b17) fixed}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 30px #0b0308aa;z-index:-1}
+h1,h2{color:#ffd3df;text-shadow:0 0 26px #ff7fa866}
+.scr{padding:calc(40px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.scr.on{animation-duration:1.4s}.paper{color:#5a3442;box-shadow:0 0 60px #ff8fb340,0 24px 50px #0007}.photos figure{color:#5a3442}
+.env{box-shadow:0 0 60px #ff8fb366,0 24px 44px #0008}.lock-card{color:#5a3442}.lock-card h1{color:#a93f62;text-shadow:none;font-size:36px}
+.wrap{background:#ffffff14}.btn{min-height:46px;box-shadow:0 8px 22px #0005}
+input{font-size:16px!important}
+.snow{position:fixed;top:-12px;border-radius:50%;background:#fff;pointer-events:none;z-index:25;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+@media(min-width:700px){.paper{max-width:600px;font-size:20px;padding:42px}.env{width:380px}.pic{width:280px}.wrap{width:440px}.photos figure{width:165px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
 </style></head><body><div id="lock"><div class="lock-card"><div class="tiny">a small winter note ♡</div><div style="font-size:30px;margin:10px">✳</div><h1>A little something for you</h1><p>Halaman kecil ini dibuat khusus untuk satu orang.<br>Masukkan kode untuk membukanya.</p><input id="pass" type="password" placeholder="••••••••" autocomplete="off"><button onclick="unlock()">Open my little gift ♡</button><p id="error" class="lock-error"></p><p class="lock-note">a little private place, made with care</p></div></div>
 <main><section class="scr on" id="s1"><h1>I’m sorry, Bee</h1><p>Bukan buat balikan. Cuma mau pamit baik-baik.</p><button type="button" class="btn " data-go="2">Mulai</button></section><section class="scr " id="s2"><button type="button" class="env" id="env" aria-label="Buka surat"><i class="sheet">♡</i><i class="front"></i><i class="flap"></i><i class="seal">♡</i></button><p>Pencet suratnya</p></section><section class="scr " id="s3"><h2>Dear Bee,</h2><audio id="audio" src="NIKI%20-%20Paths%20(Official%20Lyric%20Video).mp3" controls hidden></audio><div class="paper"><p>Ada beberapa hal yang pengen aku sampaikan dengan tenang.</p><p>Maaf untuk sikap atau kata-kataku yang pernah bikin kamu terluka, baik yang aku sadari maupun yang nggak.</p><p>Terima kasih sudah pernah ada. Banyak hal kecil bareng kamu yang masih aku syukuri.</p><p>Aku tahu cerita kita sudah selesai, dan kita nggak akan balikan. Aku cuma pengen menutupnya dengan baik. Semoga kamu bahagia di jalanmu.</p><p>Take care, always ♡</p></div><div class="photos"><figure><img src="crybaby3.jpg" alt="Crybaby" onerror="btyeFallback(this)"></figure><figure><img src="crybaby9.jpg" alt="Crybaby" onerror="btyeFallback(this)"></figure><figure><img src="crybaby1.jpg" alt="Crybaby" onerror="btyeFallback(this)"></figure></div><button type="button" class="btn " data-go="4">Lanjut</button></section><section class="scr " id="s4"><h2>Ada beberapa foto kenangan</h2><div id="ask"><p>Lihat kalau kamu mau aja. Dilewati juga nggak apa-apa.</p><div class="row"><button type="button" class="btn alt" data-go="7">Lewati</button><button type="button" class="btn" id="see">Lihat foto</button></div></div><div id="gal" hidden><p>Pencet gelembungnya satu-satu.</p><div class="wrap" id="wrap"></div><img id="foto" alt="Foto kenangan" hidden><p><button type="button" class="btn" data-go="7">Lanjut</button></p></div></section><section class="scr " id="s7"><h2>Sampai di sini, Bee</h2><p>Makasih udah baca. Kamu nggak perlu membalas. Semoga kamu selalu bahagia.</p><img class="pic" src="crybaby8.jpg" alt="Crybaby" onerror="btyeFallback(this)"><button type="button" class="btn alt" data-go="1">Ulang dari awal</button></section></main><script>
 const BTYE_GATEWAY = 'https://izswewzehvfafiahuyzo.supabase.co/functions/v1/btye-gateway';
@@ -68,5 +94,11 @@ if(a.paused)a.play().catch(function(){});}
 function fadeSong(to,sec){level=to;if(!gain){document.getElementById('audio').volume=to;return;}var t=actx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(to,t+sec);}
 function firstTouch(){startSong();document.removeEventListener('click',firstTouch,true);document.removeEventListener('keydown',firstTouch,true);}
 document.addEventListener('click',firstTouch,true);document.addEventListener('keydown',firstTouch,true);
+</script>
+<script>
+for(var k=0;k<35;k++){var f=document.createElement('span'),d=2+Math.random()*4;f.className='snow';f.setAttribute('aria-hidden','true');f.style.cssText='width:'+d+'px;height:'+d+'px;left:'+Math.random()*100+'vw;opacity:'+(.25+Math.random()*.45)+';animation-duration:'+(9+Math.random()*11)+'s;animation-delay:-'+Math.random()*20+'s;--x:'+(Math.random()*80-40)+'px';document.body.appendChild(f);}
+</script>
+<script>
+for(var k=0;k<28;k++){var f=document.createElement('i'),z=2+Math.random()*4;f.className='snow';f.style.cssText='left:'+Math.random()*100+'vw;width:'+z+'px;height:'+z+'px;opacity:'+(.25+Math.random()*.4)+';animation-duration:'+(10+Math.random()*12)+'s;animation-delay:-'+Math.random()*20+'s';document.body.appendChild(f);}
 </script>
 </body></html>
