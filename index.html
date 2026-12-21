@@ -69,6 +69,14 @@ function btyeFallback(img){
 .stage-copy .script{font-size:18px}.stage-copy h4{font:32px Gloock;font-weight:400;margin:6px 0 12px}.stage-copy p{font:19px/1.85 Kalam;color:#655c62;margin:0}
 .save{margin-top:24px;padding:12px 20px;border:1px solid var(--rose);background:transparent;color:#76515e;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.save:hover{background:#b8758310}.save:disabled{opacity:.6;cursor:default}
 
+/* ---- Lagu + bubble wrap ---- */
+.song{position:relative;margin-top:28px;text-align:center;font:16px Kalam;color:var(--rose)}.song audio{display:block;width:100%;margin-top:8px}.song[hidden]{display:none}
+.wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:380px;margin:auto;padding:18px;background:#f6dfe0;border-radius:18px}
+.bubble{aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 9%,#f8c9d3 38%,#e79aad);box-shadow:0 4px 8px #8a3f5433,inset 0 -3px 6px #a6405533;transition:transform .15s}
+.bubble.pop{background:#efd0d5;box-shadow:inset 0 2px 7px #8a3f5440;transform:scale(.9);color:#a6485d}
+.bubble:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bmsg{min-height:64px;max-width:420px;margin:24px auto 4px;text-align:center;font:22px/1.5 Kalam;color:#76515e}.bcount{text-align:center;font-size:12px;color:var(--muted);margin:0}
+
 /* ---- New Year ---- */
 .newyear-art{max-width:900px;margin:45px auto 0;display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:48px;align-items:center}.newyear-art .polaroid{transform:rotate(1.8deg)}.newyear-art .polaroid:before{background:#9eafc080;transform:rotate(3deg)}.newyear-copy{padding:20px 12px}.newyear-copy .script{font-size:18px}.newyear-copy h4{font:40px Gloock;font-weight:400;margin:10px 0}.newyear-copy p{font-size:13px;line-height:1.9;color:var(--muted)}
 .closing{position:relative;text-align:center;padding:105px 25px;background:#34333d;color:#f8eee7;overflow:hidden}.closing:before,.closing:after{content:"✳";position:absolute;color:#c9a7aa55;font-size:130px}.closing:before{left:8%;top:10%}.closing:after{right:9%;bottom:2%}.closing .script{color:#d5a8b0}.closing h3{font:clamp(38px,5.5vw,60px)/1.08 Gloock;font-weight:400;max-width:680px;margin:20px auto}.closing p{font:18px Kalam;color:#e2cfd0}.footer{padding:22px;text-align:center;background:#292832;color:#d7c9c8;font-size:10px;letter-spacing:.08em}.snowflake{position:fixed;top:-20px;color:#fff;opacity:.6;pointer-events:none;z-index:5;animation:fall linear forwards;text-shadow:0 1px 4px #7e6b7766}@keyframes fall{to{transform:translateY(110vh) rotate(160deg);opacity:.08}}.modal{position:fixed;inset:0;z-index:15;background:#25232bcc;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-card{max-width:470px;width:100%;padding:42px 34px;background:#fffaf4;text-align:center;box-shadow:0 20px 70px #0004}.modal-card .envelope{font-size:38px}.modal-card h3{font:36px Gloock;font-weight:400}.modal-card p{font:18px/1.8 Kalam;color:#6e5b6b}.close{border:0;background:var(--ink);color:white;padding:12px 22px;font-size:11px;letter-spacing:.06em}
@@ -124,7 +132,8 @@ body{background:#ecd9d6}
 
 <section class="section" id="letter"><div class="section-head"><div class="script">a note, just for you</div><h3>Before anything else...</h3><p>Take your time. There's no rush. ♡</p></div>
 <div class="env-stage" id="envStage"><button class="envelope" id="envelope" type="button" aria-label="Buka amplop"><span class="env-body"></span><span class="env-sheet"></span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal">♡</span></button><div class="env-hint">tap the seal</div></div>
-<div class="letter-wrap"><p>Hi, Bee,</p><p>Menjelang akhir tahun, aku cuma ingin menyempatkan diri untuk mengirimkan sedikit ucapan baik untukmu.</p><p>Aku harap kamu baik-baik saja, punya banyak hal kecil yang bisa disyukuri, dan selalu dikelilingi orang-orang yang tulus menyayangimu.</p><p>Terima kasih untuk bagian cerita yang pernah kita bagi. Semoga hal-hal baik selalu menemukan jalan ke hidupmu.</p><p class="sign">take care, always ♡</p></div></section>
+<div class="letter-wrap"><p>Hi, Bee,</p><p>Sebelum tahun ini selesai, ada beberapa hal yang pengen aku sampaikan dengan tenang. Bukan buat mengulang yang sudah lewat, dan bukan buat minta kamu kembali.</p><p>Terima kasih sudah pernah ada. Banyak hal kecil bareng kamu yang masih aku syukuri.</p><p>Maaf untuk sikap atau kata-kataku yang pernah bikin kamu terluka, baik yang aku sadari maupun yang nggak.</p><p>Aku harap kamu bahagia, dengan jalanmu sendiri. Kamu nggak perlu membalas apa pun. Cukup tahu kalau aku mendoakan yang baik.</p><p class="sign">take care, always ♡</p>
+<div class="song" id="song" hidden><span>satu lagu buat nemenin baca</span><audio id="audio" src="lagu.mp3" controls preload="metadata"></audio></div></div></section>
 
 <section class="section alt" id="christmas"><div class="gallery-intro"><div><div class="script">a little warmth for your days</div><h3 style="font:46px Gloock;font-weight:400;margin:8px 0">Merry Christmas!</h3></div><p>A few little CRYBABY friends for the season. Just because they make this time of year feel a little sweeter.</p></div>
 <div class="bbox-row" id="bboxRow">
@@ -134,6 +143,7 @@ body{background:#ecd9d6}
 </div>
 <div class="stage" id="stage" aria-live="polite"><p class="stage-empty">pick one. there's no wrong choice ♡</p></div></section>
 
+<section class="section" id="bubbles"><div class="section-head"><h3>Bubble wrap buat Bee</h3><p>Pencet satu-satu. Tiap gelembung nyimpen pesan kecil.</p></div><div class="wrap" id="wrap"></div><p class="bmsg" id="bmsg" aria-live="polite">mulai dari mana aja ♡</p><p class="bcount" id="bcount"></p></section>
 <section class="section" id="newyear"><div class="section-head"><div class="script">turning a new page</div><h3>Hello, 2027</h3><p>A new year, a fresh little beginning.</p></div><div class="newyear-art"><div class="ny-stack"><figure class="polaroid"><img src="crybaby5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Crybaby in a red hood and sheer cape, standing on a pillow in a soft pink room with clouds" onerror="btyeFallback(this)"><figcaption class="cap">hello, 2027 ✳</figcaption></figure><figure class="polaroid sm p4"><img src="crybaby4.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Crybaby plush in a pink fluffy bunny-ear headband and tulle dress, being styled with makeup brushes on a pink background" onerror="btyeFallback(this)"><figcaption class="cap">pink season</figcaption></figure><figure class="polaroid sm p2"><img src="crybaby2.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Crybaby plush charm in a pink fluffy hood with a gold clip" onerror="btyeFallback(this)"><figcaption class="cap">soft &amp; sweet</figcaption></figure></div><div class="newyear-copy"><div class="script">a wish for the year ahead</div><h4>Good things are coming.</h4><p>Semoga tahun yang baru dipenuhi kesempatan baik, langkah yang lebih ringan, dan banyak hal yang berhasil kamu perjuangkan.</p><p>Semoga kamu selalu punya alasan untuk berharap, keberanian untuk mencoba, dan orang-orang baik di sepanjang perjalananmu.</p></div></div></section>
 <section class="closing"><div class="script">one last little wish ♡</div><h3>Some chapters end, but kindness can stay.</h3><p>Wishing you a gentle Christmas and a beautiful year ahead.</p><div style="font-size:26px;margin-top:25px">✳ &nbsp; ♡ &nbsp; ✳</div></section><footer class="footer">made with a little thought & lots of care · 2026 ♡</footer>
 </div>
@@ -248,5 +258,18 @@ var els=document.querySelectorAll('.section-head,.gallery-intro,.bbox-row,.newye
 els.forEach(function(e){e.classList.add('rv');});
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
 els.forEach(function(e){io.observe(e);});})();
+</script>
+<script>
+(function(){
+var song=document.getElementById('song'),au=document.getElementById('audio');
+/* pemutar hanya muncul kalau file lagu.mp3 ada */
+au.addEventListener('loadedmetadata',function(){song.hidden=false;});
+if(au.readyState>0)song.hidden=false;
+var msg=['makasih ya','kamu berharga','semoga tidurmu nyenyak','jangan lupa makan','kamu udah berusaha keras','semoga harimu ringan','aku bangga sama kamu','pelan-pelan juga nggak apa-apa','semoga banyak ketawa','kamu pantas disayang','jaga kesehatan, ya','semoga mimpimu tercapai','istirahat kalau capek','kamu lebih kuat dari yang kamu kira','semoga hatimu tenang','terima kasih pernah cerita','semoga rezekimu lancar','nggak harus sempurna','semoga dikelilingi orang baik','hal baik lagi nyari kamu','maaf, ya','selamat Natal','selamat tahun baru','bahagia selalu','take care, Bee ♡'];
+var wrap=document.getElementById('wrap'),out=document.getElementById('bmsg'),count=document.getElementById('bcount'),n=0;
+msg.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.className='bubble';b.setAttribute('aria-label','Gelembung '+(i+1));
+b.addEventListener('click',function(){out.textContent=m;if(b.classList.contains('pop'))return;b.classList.add('pop');b.textContent='♡';n++;count.textContent=n+' dari '+msg.length+' sudah dipencet';if(navigator.vibrate)navigator.vibrate(15);});
+wrap.appendChild(b);});
+})();
 </script>
 </body></html>
