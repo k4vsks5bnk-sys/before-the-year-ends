@@ -2,232 +2,42 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#24243c">
-<title>A Little Christmas Wish ♡</title>
+<meta name="theme-color" content="#f4e8e5">
+<title>Before the Year Ends ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gloock&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{
- --ink:#49394f;--berry:#9f627d;--pink:#f6cbd6;--pink2:#ffe5e9;--blue:#c9e4f0;
- --blue2:#e7f3f7;--cream:#fff9f0;--lav:#e4d9ef;--muted:#887b8d;--gold:#e8c58f;
- --shadow:0 22px 60px rgba(105,73,94,.13);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{margin:0;background:#f5e9ec;color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-button,input{font:inherit}button{cursor:pointer}
-a{color:inherit}
-#lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 20%,#f8dce7 0,#d9d6ed 42%,#9e91b4 100%)}
-#lock:before,#lock:after{content:"✦";position:absolute;color:#fff8e9;font-size:32px;opacity:.8;animation:twinkle 3s ease-in-out infinite}
-#lock:before{top:13%;left:17%}#lock:after{right:16%;bottom:18%;animation-delay:1s}
-.lock-card{position:relative;width:min(430px,100%);padding:34px 30px 28px;text-align:center;background:rgba(255,250,244,.94);border:1px solid #fff;border-radius:28px;box-shadow:0 30px 90px #62506c44;backdrop-filter:blur(12px)}
-.lock-card .tiny{font:20px 'Patrick Hand';color:var(--berry)}
-.lock-card h1{font:600 34px/1.12 'Playfair Display';margin:10px 0;color:#63475f}
-.lock-card p{color:var(--muted);font-size:13px;line-height:1.75}
-.lock-card input{width:100%;padding:15px 16px;border:1px solid #e8cbd5;border-radius:15px;background:#fffdf9;outline:none;text-align:center;letter-spacing:4px;margin:12px 0}
-.lock-card input:focus{border-color:#bd8298;box-shadow:0 0 0 4px #bd829822}
-.lock-card button{width:100%;padding:15px;border:0;border-radius:15px;background:linear-gradient(100deg,#c77f9a,#a978a9);color:white;font-weight:700;box-shadow:0 9px 20px #a66e8b33}
-.lock-note{font-size:10px!important;margin-top:15px}.lock-error{color:#b34d68!important;min-height:18px}
-.lock-bow{font-size:47px;margin:7px 0;filter:drop-shadow(0 5px 5px #d79aaa55)}
-.site{max-width:1200px;margin:auto;background:var(--cream);min-height:100vh;overflow:hidden;box-shadow:0 0 90px #8e6e8130}
-.nav{position:sticky;top:0;z-index:12;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,5vw,64px);background:rgba(255,249,240,.9);border-bottom:1px solid #eadce0;backdrop-filter:blur(14px)}
-.brand{font:23px 'Patrick Hand';letter-spacing:.2px;color:#6e5269}.brand span{color:#c77f9a}
-.navlinks{display:flex;gap:26px}.navlinks a{color:#806c7d;text-decoration:none;font-size:12px;font-weight:700;transition:color .2s}.navlinks a:hover{color:#bd7588}
-.hero{position:relative;min-height:670px;padding:75px clamp(24px,8vw,100px) 65px;background:linear-gradient(135deg,#f8dce5 0%,#f9e9e9 48%,#dcecf3 100%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;opacity:.32;background-image:radial-gradient(#fff 1.4px,transparent 1.4px);background-size:28px 28px;mask-image:linear-gradient(90deg,#000,transparent 85%)}
-.hero:after{content:"";position:absolute;width:450px;height:450px;border-radius:50%;background:#fff8e9aa;right:6%;top:12%;filter:blur(2px)}
-.hero-copy{position:relative;z-index:3;max-width:540px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #fff;background:#fff8f0b8;border-radius:30px;font:18px 'Patrick Hand';color:#a36e86}
-.hero h2{font:700 clamp(45px,6.4vw,78px)/.99 'Playfair Display';margin:22px 0 18px;color:#59465f;letter-spacing:-1.8px}
-.hero h2 em{font-style:normal;color:#b77591}
-.hero p{max-width:420px;color:#786a7c;line-height:1.9;font-size:14px}
-.primary{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:15px 23px;border:1px solid #fff;border-radius:30px;background:linear-gradient(100deg,#bd7e99,#a98dbb);color:white;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 25px #a16e8d38;transition:transform .25s,box-shadow .25s}
-.primary:hover{transform:translateY(-3px);box-shadow:0 15px 30px #a16e8d4a}
-.hero-note{margin-top:25px;font:18px 'Patrick Hand';color:#9c7b91}
-.hero-art{position:relative;z-index:2;min-height:490px;display:grid;place-items:center}
-.toy-stage{position:relative;width:min(430px,100%);height:475px;display:grid;place-items:center}
-.toy-stage:before{content:"";position:absolute;width:350px;height:350px;border-radius:50%;background:linear-gradient(145deg,#fff9f0cc,#f8cbd8aa);box-shadow:inset 0 0 0 1px #fff9}
-.toy-stage:after{content:"";position:absolute;bottom:28px;width:300px;height:35px;border-radius:50%;background:#94748b26;filter:blur(10px)}
-.toy{position:relative;z-index:2;width:260px;height:360px;animation:floaty 5s ease-in-out infinite;filter:drop-shadow(0 20px 16px #73566a24)}
-.toy .body{position:absolute;left:52px;bottom:0;width:156px;height:165px;border-radius:72px 72px 45px 45px;background:linear-gradient(145deg,#f9e7e9,#e8b9cb);border:5px solid #fff4ef;box-shadow:inset -12px -8px 0 #dba9bd}
-.toy .hood{position:absolute;left:23px;top:10px;width:214px;height:230px;border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#fff4ef 0%,#f1cbd9 70%,#dcaec8 100%);border:6px solid #fff8f2;box-shadow:inset -12px -8px 0 #d8a9c0,0 12px 24px #8d627d22}
-.toy .hood:before,.toy .hood:after{content:"";position:absolute;top:-22px;width:72px;height:90px;background:linear-gradient(145deg,#fff7ef,#e9bfd0);border:5px solid #fff8f2;border-radius:70% 70% 35% 35%;z-index:-1}
-.toy .hood:before{left:4px;transform:rotate(-25deg)}.toy .hood:after{right:4px;transform:rotate(25deg)}
-.toy .face{position:absolute;left:48px;top:49px;width:164px;height:158px;border-radius:48% 48% 46% 46%;background:linear-gradient(145deg,#ffe9dc,#f6d0ca);box-shadow:inset -8px -8px 0 #eac0bd}
-.toy .fringe{position:absolute;left:48px;top:38px;width:166px;height:78px;background:#8b687c;border-radius:65% 55% 25% 25%;clip-path:polygon(0 0,100% 0,95% 70%,80% 57%,70% 100%,51% 64%,34% 100%,22% 62%,4% 82%);z-index:3}
-.toy .eye{position:absolute;top:111px;width:12px;height:17px;border-radius:50%;background:#574657;z-index:4}
-.toy .eye.left{left:92px}.toy .eye.right{right:92px}
-.toy .blush{position:absolute;top:139px;width:27px;height:12px;border-radius:50%;background:#e99eaa77;filter:blur(2px);z-index:4}
-.toy .blush.left{left:65px}.toy .blush.right{right:65px}
-.toy .mouth{position:absolute;top:151px;left:124px;width:13px;height:9px;border:2px solid #a36d7d;border-top:0;border-radius:0 0 10px 10px;z-index:4}
-.toy .tear{position:absolute;top:126px;width:16px;height:27px;background:linear-gradient(160deg,#d7f4ff,#77c7ed);border-radius:60% 60% 60% 5%;box-shadow:0 0 9px #b8e9ff;z-index:5}
-.toy .tear.one{left:73px;transform:rotate(15deg)}.toy .tear.two{right:73px;transform:rotate(-15deg)}
-.toy .collar{position:absolute;left:81px;bottom:123px;width:98px;height:35px;border-radius:0 0 50% 50%;border-bottom:5px solid #fff7f1;z-index:4}
-.toy .bow{position:absolute;top:8px;right:38px;z-index:6;font-size:42px;transform:rotate(15deg);filter:drop-shadow(0 4px 3px #a66b8244)}
-.toy .feet{position:absolute;bottom:-2px;left:72px;width:120px;height:27px;display:flex;justify-content:space-between;z-index:4}
-.toy .feet i{width:51px;height:27px;border-radius:50%;background:#f4d5dc;border:4px solid #fff4ef}
-.float-sticker{position:absolute;z-index:5;padding:12px 16px;background:#fff9f1;border:1px solid #fff;border-radius:15px;box-shadow:var(--shadow);font:17px 'Patrick Hand';color:#9c6d85}
-.float-sticker.one{left:0;top:70px;transform:rotate(-8deg)}.float-sticker.two{right:0;bottom:65px;transform:rotate(7deg);background:#e8f3f6}
-.spark{position:absolute;color:#fffdf5;text-shadow:0 0 12px #fff;font-size:25px;animation:twinkle 2.8s ease-in-out infinite}.spark.s1{top:35px;right:65px}.spark.s2{bottom:65px;left:30px;animation-delay:1s}.spark.s3{top:145px;left:18px;animation-delay:.5s}
-.section{position:relative;padding:88px clamp(22px,7vw,88px);background:var(--cream)}
-.section.alt{background:linear-gradient(135deg,#f4e8f0,#eaf3f5)}
-.section-head{text-align:center;margin:0 auto 40px;max-width:650px}
-.script{font:21px 'Patrick Hand';color:#b27a94}
-.section h3{font:600 clamp(32px,5vw,48px)/1.1 'Playfair Display';margin:10px 0;color:#59465f}
-.section-head p{color:var(--muted);font-size:13px;line-height:1.8}
-.letter-wrap{max-width:730px;margin:auto;position:relative;padding:48px clamp(25px,5vw,58px);background:linear-gradient(135deg,#fffdf7,#fff7ef);border:1px solid #ecdcd4;border-radius:8px;box-shadow:0 22px 55px #7c607318;transform:rotate(-.35deg)}
-.letter-wrap:before{content:"";position:absolute;inset:13px;border:1px dashed #dfc8c0;pointer-events:none}
-.letter-wrap:after{content:"♡";position:absolute;right:30px;top:16px;font-size:24px;color:#d69aad}
-.letter-wrap p{position:relative;font:20px/1.9 'Patrick Hand';color:#69596a}
-.letter-wrap .sign{font:23px 'Patrick Hand';color:#a76579;text-align:right;margin-top:30px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px;margin:auto}
-.wish{position:relative;padding:32px 30px;background:#fffaf3;border-radius:22px;border:1px solid #fff;box-shadow:0 14px 35px #71556b12;min-height:230px;overflow:hidden;transition:transform .25s,box-shadow .25s}
-.wish:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 22px 45px #71556b20}
-.wish:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-45px;top:-48px;background:#f8dce5aa}
-.wish:nth-child(2){background:#f1f8f8}.wish:nth-child(2):after{background:#d6edf3}
-.wish .sticker{position:relative;z-index:1;font-size:38px;filter:drop-shadow(0 4px 4px #8b6d7b22)}
-.wish h4{position:relative;z-index:1;font:600 28px 'Playfair Display';margin:14px 0 8px;color:#a85e79}
-.wish p{position:relative;z-index:1;font-size:13px;line-height:1.9;color:#766a7b}
-.closing{background:radial-gradient(circle at 50% 0,#786783,#4b405c 65%,#3d3854);color:#f9e9e8;text-align:center;padding:100px 25px;position:relative;overflow:hidden}
-.closing:before,.closing:after{content:"✦";position:absolute;color:#f9e5cf88;font-size:55px;animation:twinkle 3s infinite}
-.closing:before{left:12%;top:22%}.closing:after{right:13%;bottom:20%;animation-delay:1s}
-.closing h3{font:600 clamp(32px,5vw,52px)/1.15 'Playfair Display';margin:18px auto;max-width:700px;color:#fff5ef}
-.closing p{font:21px 'Patrick Hand';color:#e7cbd8}
-.closing .script{color:#f4cbd8}
-.footer{padding:20px;text-align:center;background:#342f49;color:#e0cbd7;font-size:10px;letter-spacing:.5px}
-.snowflake{position:fixed;top:-20px;color:#fff;opacity:.8;pointer-events:none;z-index:8;animation:fall linear forwards;text-shadow:0 0 8px #fff}
-@keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:.1}}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
-@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
-.modal{position:fixed;inset:0;z-index:40;background:#282238cc;display:none;place-items:center;padding:20px;backdrop-filter:blur(7px)}
-.modal.show{display:grid}
-.modal-card{max-width:500px;width:100%;padding:42px 32px;background:#fff8ef;border:1px solid #fff;border-radius:25px;text-align:center;box-shadow:0 25px 80px #0004;animation:pop .35s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:none}}
-.modal-card .envelope{font-size:58px}.modal-card h3{font:600 32px 'Playfair Display';color:#63475f}
-.modal-card p{font:19px/1.8 'Patrick Hand';color:#6e5b6b}
-.close{border:0;background:linear-gradient(100deg,#bd7e99,#a98dbb);color:white;border-radius:22px;padding:12px 23px;font-weight:700}
-@media(max-width:760px){
- .nav{padding:14px 18px}.navlinks{gap:13px}.navlinks a{font-size:10px}
- .hero{grid-template-columns:1fr;min-height:0;padding:62px 25px 28px;text-align:center;gap:0}
- .hero-copy{margin:auto}.hero p{margin:0 auto}.hero h2{font-size:clamp(45px,12vw,68px)}
- .hero-art{min-height:405px;margin-top:8px}.toy-stage{height:410px;transform:scale(.88);transform-origin:center}
- .float-sticker.one{left:-2px;top:55px}.float-sticker.two{right:-2px;bottom:45px}
- .section{padding-top:65px;padding-bottom:65px}.cards{grid-template-columns:1fr}
- .letter-wrap{padding:35px 25px}.letter-wrap p{font-size:18px}
-}
-@media(max-width:390px){.brand{font-size:20px}.navlinks{gap:9px}.navlinks a{font-size:9px}.toy-stage{transform:scale(.78);margin:-25px 0}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:root{--paper:#f5ece5;--paper2:#fffaf4;--ink:#34313b;--muted:#817780;--rose:#b87583;--blue:#9eafc0;--line:#e5d8d0;--green:#66796b;--shadow:0 22px 60px #47343b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e8dcd6;color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit}
+#lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#d7c7c7,#eee4dc 55%,#c8d4d8)}.lock-card{width:min(410px,100%);padding:34px 30px 28px;text-align:center;background:#fffaf4;border:1px solid #fff;border-radius:7px;box-shadow:0 24px 80px #51404b20}.lock-card .tiny{font:17px Kalam;color:var(--rose)}.lock-card h1{font:42px Gloock;margin:10px 0 12px;font-weight:400}.lock-card p{color:var(--muted);font-size:13px;line-height:1.8}.lock-card input{width:100%;padding:14px;border:1px solid var(--line);background:#fffdf9;outline:none;text-align:center;letter-spacing:3px;margin:12px 0}.lock-card input:focus{border-color:var(--rose)}.lock-card button{width:100%;padding:14px;border:0;background:var(--ink);color:#fffaf4;font-size:12px;letter-spacing:.04em}.lock-note{font-size:11px!important;margin-top:17px}.lock-error{color:#a54d60!important;min-height:18px}
+.site{max-width:1240px;margin:auto;background:var(--paper);min-height:100vh;overflow:hidden;box-shadow:0 0 80px #4a3b4214}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,78px);background:var(--paper2);border-bottom:1px solid var(--line)}.brand{font:19px Gloock;letter-spacing:.01em}.brand span{color:var(--rose)}.navlinks{display:flex;gap:30px}.navlinks a{text-decoration:none;color:#6d6268;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.navlinks a:hover{color:var(--rose)}
+.hero{min-height:690px;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px clamp(25px,8vw,105px);background:#e6d9d6;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#e8deda 0%,#e8deda 47%,#d4dce0 100%)}.hero-copy{max-width:470px;z-index:2}.eyebrow,.script{font:17px Kalam;color:var(--rose)}.hero h2{font:clamp(58px,7.5vw,96px)/.96 Gloock;font-weight:400;letter-spacing:-.045em;margin:22px 0 20px}.hero p{max-width:350px;font-size:14px;line-height:1.9;color:#71676e}.primary{display:inline-flex;align-items:center;gap:14px;margin-top:23px;padding:14px 0;border-bottom:1px solid var(--rose);text-decoration:none;color:#76515e;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.hero-art{position:relative;min-height:510px;display:flex;align-items:center;justify-content:center}.hero-photo{position:relative;width:min(390px,90%);height:450px;padding:12px 12px 48px;background:#fffaf4;box-shadow:0 28px 65px #45373b24;transform:rotate(2deg);z-index:2}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;background:#e7dcd7}.photo-caption{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:17px Kalam;color:#74656a}.hero-photo:before{content:"";position:absolute;z-index:3;top:-13px;left:42%;width:78px;height:26px;background:#c98e9a88;transform:rotate(-5deg)}.backdrop-circle{position:absolute;width:390px;height:390px;border-radius:50%;background:#c3d0d3;right:5%;top:8%}.little-note{position:absolute;left:2%;bottom:12%;z-index:4;background:#fff8ed;padding:15px 18px;box-shadow:var(--shadow);font:16px Kalam;transform:rotate(-5deg)}.little-note span{color:var(--rose)}
+.section{padding:100px clamp(22px,8vw,105px);background:var(--paper2)}.section.alt{background:#e8e4e8}.section-head{text-align:center;margin:0 auto 48px;max-width:570px}.section-head h3{font:clamp(36px,5vw,54px) Gloock;font-weight:400;margin:12px 0;color:var(--ink)}.section-head p{font-size:13px;line-height:1.8;color:var(--muted)}.letter-wrap{max-width:720px;margin:auto;position:relative;padding:55px clamp(25px,6vw,68px);background:#fffdf8;border:1px solid #e8ddd3;box-shadow:var(--shadow);transform:rotate(-.35deg)}.letter-wrap:before{content:"";position:absolute;inset:13px;border:1px solid #eee4dc;pointer-events:none}.letter-wrap p{position:relative;font:19px/1.9 Kalam;color:#655c62}.letter-wrap .sign{font:20px Kalam;color:var(--rose);text-align:right;margin-top:35px}
+.gallery-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;max-width:900px;margin:0 auto 28px}.gallery-intro p{max-width:270px;font-size:12px;line-height:1.8;color:var(--muted)}.gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:20px;max-width:960px;margin:auto;align-items:start}.memory-card{background:#fffaf4;padding:10px 10px 18px;box-shadow:var(--shadow)}.memory-card:nth-child(2){margin-top:42px;transform:rotate(1.5deg)}.memory-card:nth-child(3){margin-top:12px;transform:rotate(-1.2deg)}.memory-card img{width:100%;height:285px;object-fit:cover;display:block;background:#e6d9d5}.memory-card:first-child img{height:360px}.memory-card h4{font:23px Gloock;font-weight:400;margin:15px 8px 5px}.memory-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 8px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin:auto}.wish{position:relative;padding:28px 30px;background:#fffaf4;border:1px solid #e7dcd6;min-height:190px}.wish .sticker{font-size:25px;margin-bottom:18px}.wish h4{font:25px Gloock;font-weight:400;margin:0 0 10px}.wish p{font-size:12px;line-height:1.9;color:#786d73;margin:0}.newyear-art{max-width:900px;margin:45px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.newyear-art img{width:100%;height:330px;object-fit:cover;background:#ded6d4}.newyear-copy{padding:20px 12px}.newyear-copy .script{font-size:18px}.newyear-copy h4{font:40px Gloock;font-weight:400;margin:10px 0}.newyear-copy p{font-size:13px;line-height:1.9;color:var(--muted)}
+.closing{position:relative;text-align:center;padding:105px 25px;background:#34333d;color:#f8eee7;overflow:hidden}.closing:before,.closing:after{content:"✳";position:absolute;color:#c9a7aa55;font-size:130px}.closing:before{left:8%;top:10%}.closing:after{right:9%;bottom:2%}.closing .script{color:#d5a8b0}.closing h3{font:clamp(38px,5.5vw,60px)/1.08 Gloock;font-weight:400;max-width:680px;margin:20px auto}.closing p{font:18px Kalam;color:#e2cfd0}.footer{padding:22px;text-align:center;background:#292832;color:#d7c9c8;font-size:10px;letter-spacing:.08em}.snowflake{position:fixed;top:-20px;color:#fff;opacity:.6;pointer-events:none;z-index:5;animation:fall linear forwards;text-shadow:0 1px 4px #7e6b7766}@keyframes fall{to{transform:translateY(110vh) rotate(160deg);opacity:.08}}.modal{position:fixed;inset:0;z-index:15;background:#25232bcc;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-card{max-width:470px;width:100%;padding:42px 34px;background:#fffaf4;text-align:center;box-shadow:0 20px 70px #0004}.modal-card .envelope{font-size:38px}.modal-card h3{font:36px Gloock;font-weight:400}.modal-card p{font:18px/1.8 Kalam;color:#6e5b6b}.close{border:0;background:var(--ink);color:white;padding:12px 22px;font-size:11px;letter-spacing:.06em}
+@media(max-width:760px){.nav{height:65px;padding:0 18px}.navlinks{gap:13px}.navlinks a{font-size:9px}.brand{font-size:17px}.hero{grid-template-columns:1fr;padding:62px 24px 25px;min-height:0}.hero-copy{max-width:100%}.hero h2{font-size:66px}.hero-art{min-height:420px;margin-top:8px}.hero-photo{width:min(310px,82%);height:370px}.backdrop-circle{width:290px;height:290px;right:4%;top:12%}.little-note{left:0;bottom:8%}.section{padding:72px 22px}.section-head{margin-bottom:35px}.letter-wrap{padding:38px 27px}.letter-wrap p{font-size:17px}.gallery-intro{display:block}.gallery-intro p{max-width:100%}.gallery{grid-template-columns:1fr 1fr;gap:12px}.memory-card:first-child{grid-column:1/-1;width:82%;margin:auto}.memory-card:first-child img{height:300px}.memory-card img{height:220px}.memory-card:nth-child(2),.memory-card:nth-child(3){margin-top:0}.cards,.newyear-art{grid-template-columns:1fr}.newyear-art img{height:280px}.closing{padding:80px 22px}.closing:before{left:-10%;font-size:90px}.closing:after{right:-10%;font-size:90px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snowflake{display:none}}
 </style>
 </head>
 <body>
-<div id="lock">
- <div class="lock-card">
-  <div class="tiny">a little winter surprise ♡</div>
-  <div style="font-size:48px;margin:8px">🎀</div>
-  <h1>A little something for you</h1>
-  <p>Halaman kecil ini dibuat khusus untuk satu orang.<br>Masukkan kode untuk membukanya.</p>
-  <input id="pass" type="password" placeholder="••••••••" autocomplete="off">
-  <button onclick="unlock()">Open my little gift ♡</button>
-  <p id="error" class="lock-error"></p>
-  <p class="lock-note">A little private place, made with care. ♡</p>
- </div>
-</div>
+<div id="lock"><div class="lock-card"><div class="tiny">a small winter note ♡</div><div style="font-size:30px;margin:10px">✳</div><h1>A little something for you</h1><p>Halaman kecil ini dibuat khusus untuk satu orang.<br>Masukkan kode untuk membukanya.</p><input id="pass" type="password" placeholder="••••••••" autocomplete="off"><button onclick="unlock()">Open my little gift ♡</button><p id="error" class="lock-error"></p><p class="lock-note">a little private place, made with care</p></div></div>
 <div class="site">
- <nav class="nav"><div class="brand">CRYBABY little wishes <span>♡</span></div><div class="navlinks"><a href="#home">Home</a><a href="#christmas">Christmas</a><a href="#newyear">New Year</a></div></nav>
- <header class="hero" id="home"><div class="hero-copy"><div class="eyebrow">a tiny CRYBABY Christmas wish ✧</div><h2>A little<br><em>crybaby</em> Christmas.</h2><p>A tiny pastel world inspired by the sweet, teary-eyed charm of CRYBABY. Made with a little thought and a warm wish for you.</p><a class="primary" href="#letter">unwrap this little note&nbsp; ↗</a></div><div class="hero-art">
-  <div class="toy-stage">
-   <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">♡</div>
-   <div class="float-sticker one">crying happy tears ♡</div>
-   <div class="float-sticker two">a little winter wish</div>
-   <div class="toy" aria-label="Pastel crying collectible character illustration">
-    <div class="body"></div><div class="hood"></div><div class="face"></div><div class="fringe"></div>
-    <i class="eye left"></i><i class="eye right"></i><i class="blush left"></i><i class="blush right"></i>
-    <i class="tear one"></i><i class="tear two"></i><i class="mouth"></i><div class="collar"></div>
-    <div class="bow">🎀</div><div class="feet"><i></i><i></i></div>
-   </div>
-  </div>
- </div></header>
- <section class="section" id="letter"><div class="section-head"><div class="script">a note, just for you</div><h3>Before anything else...</h3><p>Take your time. There's no rush. ♡</p></div><div class="letter-wrap"><p>Hi,</p><p>Menjelang akhir tahun, aku cuma ingin menyempatkan diri untuk mengirimkan sedikit ucapan baik untukmu.</p><p>Aku harap kamu baik-baik saja, punya banyak hal kecil yang bisa disyukuri, dan selalu dikelilingi orang-orang yang tulus menyayangimu.</p><p>Terima kasih untuk bagian cerita yang pernah kita bagi. Semoga hal-hal baik selalu menemukan jalan ke hidupmu.</p><p class="sign">take care, always ♡</p></div></section>
- <section class="section alt" id="christmas"><div class="section-head"><div class="script">a little warmth for your days</div><h3>Merry Christmas!</h3><p>May your days feel a little softer and brighter.</p></div><div class="cards"><article class="wish"><div class="sticker">🎄</div><h4>Merry Christmas</h4><p>Semoga Natal kali ini membawa kehangatan, ketenangan, dan kebahagiaan. Semoga ada banyak momen sederhana yang membuatmu tersenyum.</p></article><article class="wish"><div class="sticker">🧸</div><h4>A tiny reminder</h4><p>Jangan lupa istirahat, jaga diri, dan beri ruang untuk hal-hal yang membuatmu bahagia. You deserve good things, too.</p></article></div></section>
- <section class="section" id="newyear"><div class="section-head"><div class="script">turning a new page</div><h3>Hello, 2027 ✨</h3><p>A new year, a fresh little beginning.</p></div><div class="cards"><article class="wish"><div class="sticker">⭐</div><h4>Happy New Year!</h4><p>Semoga tahun yang baru dipenuhi kesempatan baik, langkah yang lebih ringan, dan banyak hal yang berhasil kamu perjuangkan.</p></article><article class="wish"><div class="sticker">🎁</div><h4>Good things ahead</h4><p>Semoga kamu selalu punya alasan untuk berharap, keberanian untuk mencoba, dan orang-orang baik di sepanjang perjalananmu.</p></article></div></section>
- <section class="closing"><div class="script">one last little wish ♡</div><h3>Some chapters end, but kindness can stay.</h3><p>Wishing you a gentle Christmas and a beautiful year ahead.</p><div style="font-size:38px;margin-top:24px">❄️ 🎆 🎀</div></section>
- <footer class="footer">made with a little thought & lots of care · 2026 ♡</footer>
+<nav class="nav"><div class="brand">before the year ends <span>♡</span></div><div class="navlinks"><a href="#home">Home</a><a href="#christmas">Christmas</a><a href="#newyear">New Year</a></div></nav>
+<header class="hero" id="home"><div class="hero-copy"><div class="eyebrow">a little note before the year ends</div><h2>A little<br>Christmas wish.</h2><p>Nothing big. Just a small page, a few familiar little things, and a warm wish for you this Christmas.</p><a class="primary" href="#letter">unwrap this little note <span>↗</span></a></div><div class="hero-art"><div class="backdrop-circle"></div><div class="hero-photo"><img src="https://acecards.com/cdn/shop/products/Pop-Mart-POP-MART-Crybaby-Lonely-Christmas-Series-Single-Box-Random-2_2048x.jpg?v=1744409077" alt="Crybaby Lonely Christmas collectible figure" onerror="this.src='https://cdn11.bigcommerce.com/s-fvv65gjhoq/images/stencil/800x800/products/7630/56269/crybabu_lonelyxmas_tmb__64727.1672193872.jpg?c=2'"><div class="photo-caption">a little bit of christmas magic</div></div><div class="little-note">for a softer season <span>♡</span></div></div></header>
+<section class="section" id="letter"><div class="section-head"><div class="script">a note, just for you</div><h3>Before anything else...</h3><p>Take your time. There's no rush. ♡</p></div><div class="letter-wrap"><p>Hi,</p><p>Menjelang akhir tahun, aku cuma ingin menyempatkan diri untuk mengirimkan sedikit ucapan baik untukmu.</p><p>Aku harap kamu baik-baik saja, punya banyak hal kecil yang bisa disyukuri, dan selalu dikelilingi orang-orang yang tulus menyayangimu.</p><p>Terima kasih untuk bagian cerita yang pernah kita bagi. Semoga hal-hal baik selalu menemukan jalan ke hidupmu.</p><p class="sign">take care, always ♡</p></div></section>
+<section class="section alt" id="christmas"><div class="gallery-intro"><div><div class="script">a little warmth for your days</div><h3 style="font:46px Gloock;font-weight:400;margin:8px 0">Merry Christmas!</h3></div><p>A few little winter friends from the CRYBABY Lonely Christmas collection. Just because they make this season feel a little sweeter.</p></div><div class="gallery"><article class="memory-card"><img src="https://cdn11.bigcommerce.com/s-fvv65gjhoq/images/stencil/800x800/products/7630/56269/crybabu_lonelyxmas_tmb__64727.1672193872.jpg?c=2" alt="Crybaby Lonely Christmas series figures"><h4>Lonely Christmas</h4><p>A tiny collection of winter characters.</p></article><article class="memory-card"><img src="https://1.bp.blogspot.com/-OIjsSE5ZkIg/ZjFQEnYHjcI/AAAAAAABESg/oa1mTNoQ7lYf3e4UcOum2Kx-D3wqvTiVQCNcBGAsYHQ/s1600/A-Lonely-Gingerbread-Lonely-Christmas-Series-Scene-Sets-Series-Crybaby-Pop-Mart-Figure-1.jpg" alt="Crybaby Lonely Gingerbread figure"><h4>Little Gingerbread</h4><p>One sweet detail for the holidays.</p></article><article class="memory-card"><img src="https://1.bp.blogspot.com/-582shMLx-ac/ZjFQF7aQNBI/AAAAAAABESg/oa1mTNoQ7lYf3e4UcOum2Kx-D3wqvTiVQCNcBGAsYHQ/s1600/A-Lonely-Pine-Tree-Lonely-Christmas-Series-Scene-Sets-Series-Crybaby-Pop-Mart-Figure-1.jpg" alt="Crybaby A Lonely Pine Tree figure"><h4>A Lonely Pine Tree</h4><p>A quiet little Christmas scene.</p></article></div><div class="cards" style="margin-top:35px"><article class="wish"><div class="sticker">✳</div><h4>Merry Christmas</h4><p>Semoga Natal kali ini membawa kehangatan, ketenangan, dan kebahagiaan. Semoga ada banyak momen sederhana yang membuatmu tersenyum.</p></article><article class="wish"><div class="sticker">♡</div><h4>A tiny reminder</h4><p>Jangan lupa istirahat, jaga diri, dan beri ruang untuk hal-hal yang membuatmu bahagia. You deserve good things, too.</p></article></div></section>
+<section class="section" id="newyear"><div class="section-head"><div class="script">turning a new page</div><h3>Hello, 2027</h3><p>A new year, a fresh little beginning.</p></div><div class="newyear-art"><img src="https://cdn11.bigcommerce.com/s-fvv65gjhoq/images/stencil/1200x1200/products/7630/56264/IMG_7160__52014.1672193853.JPG?c=2" alt="Crybaby Lonely Christmas Angel collectible"><div class="newyear-copy"><div class="script">a wish for the year ahead</div><h4>Good things are coming.</h4><p>Semoga tahun yang baru dipenuhi kesempatan baik, langkah yang lebih ringan, dan banyak hal yang berhasil kamu perjuangkan.</p><p>Semoga kamu selalu punya alasan untuk berharap, keberanian untuk mencoba, dan orang-orang baik di sepanjang perjalananmu.</p></div></div></section>
+<section class="closing"><div class="script">one last little wish ♡</div><h3>Some chapters end, but kindness can stay.</h3><p>Wishing you a gentle Christmas and a beautiful year ahead.</p><div style="font-size:26px;margin-top:25px">✳ &nbsp; ♡ &nbsp; ✳</div></section><footer class="footer">made with a little thought & lots of care · 2026 ♡</footer>
 </div>
-<div class="modal" id="modal"><div class="modal-card"><div class="envelope">💌</div><div class="script">a little surprise</div><h3>For you ♡</h3><p>Semoga kamu selalu menemukan hal-hal kecil yang membuat hari-harimu terasa lebih baik. Merry Christmas and Happy New Year!</p><button class="close" onclick="document.getElementById('modal').classList.remove('show')">close this note</button></div></div>
+<div class="modal" id="modal"><div class="modal-card"><div class="envelope">✉</div><div class="script">a little surprise</div><h3>For you ♡</h3><p>Semoga kamu selalu menemukan hal-hal kecil yang membuat hari-harimu terasa lebih baik. Merry Christmas and Happy New Year!</p><button class="close" onclick="document.getElementById('modal').classList.remove('show')">close this note</button></div></div>
 <script>
 const BTYE_GATEWAY = 'https://izswewzehvfafiahuyzo.supabase.co/functions/v1/btye-gateway';
 const BTYE_SESSION_KEY = 'btye_session_token';
-
-function showSite(){
-  document.getElementById('lock').style.display='none';
-  document.getElementById('error').textContent='';
-}
-
-async function verifyExistingSession(){
-  const token = sessionStorage.getItem(BTYE_SESSION_KEY);
-  if(!token) return;
-  try{
-    const res = await fetch(BTYE_GATEWAY,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action:'verify',token})
-    });
-    if(!res.ok) throw new Error('Session check failed');
-    const data = await res.json();
-    if(data.authenticated) showSite();
-    else sessionStorage.removeItem(BTYE_SESSION_KEY);
-  }catch(err){
-    console.error('BTYE session verification failed:',err);
-    sessionStorage.removeItem(BTYE_SESSION_KEY);
-  }
-}
-
-async function unlock(){
-  const input = document.getElementById('pass');
-  const button = document.querySelector('.lock-card button');
-  const error = document.getElementById('error');
-  const code = input.value.trim();
-
-  if(!code){
-    error.textContent='Masukkan kode akses terlebih dahulu.';
-    return;
-  }
-
-  button.disabled=true;
-  button.textContent='Opening your little gift...';
-  error.textContent='';
-
-  try{
-    const res = await fetch(BTYE_GATEWAY,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action:'login',code})
-    });
-    const data = await res.json();
-
-    if(!res.ok || !data.success || !data.token){
-      error.textContent = res.status===401
-        ? 'Kode akses belum cocok. Coba lagi, ya.'
-        : 'Belum bisa menghubungi pintu masuk. Coba beberapa saat lagi.';
-      return;
-    }
-
-    sessionStorage.setItem(BTYE_SESSION_KEY,data.token);
-    showSite();
-  }catch(err){
-    console.error('BTYE login failed:',err);
-    error.textContent='Koneksi belum berhasil. Periksa internet lalu coba lagi.';
-  }finally{
-    button.disabled=false;
-    button.textContent='Open my little gift ♡';
-  }
-}
-
-document.getElementById('pass').addEventListener('keydown',e=>{
-  if(e.key==='Enter') unlock();
-});
-
-verifyExistingSession();
-document.querySelectorAll('.primary').forEach(a=>a.addEventListener('click',()=>document.getElementById('modal').classList.add('show')));
-for(let i=0;i<24;i++){let s=document.createElement('span');s.className='snowflake';s.textContent=['✦','❄','·'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(8+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(8+Math.random()*13)+'px';document.body.appendChild(s)}
+function showSite(){document.getElementById('lock').style.display='none';document.getElementById('error').textContent='';}
+async function verifyExistingSession(){const token=sessionStorage.getItem(BTYE_SESSION_KEY);if(!token)return;try{const res=await fetch(BTYE_GATEWAY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',token})});if(!res.ok)throw new Error('Session check failed');const data=await res.json();if(data.authenticated)showSite();else sessionStorage.removeItem(BTYE_SESSION_KEY);}catch(err){console.error('BTYE session verification failed:',err);sessionStorage.removeItem(BTYE_SESSION_KEY);}}
+async function unlock(){const input=document.getElementById('pass');const button=document.querySelector('.lock-card button');const error=document.getElementById('error');const code=input.value.trim();if(!code){error.textContent='Masukkan kode akses terlebih dahulu.';return;}button.disabled=true;button.textContent='Opening your little gift...';error.textContent='';try{const res=await fetch(BTYE_GATEWAY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',code})});const data=await res.json();if(!res.ok||!data.success||!data.token){error.textContent=res.status===401?'Kode akses belum cocok. Coba lagi, ya.':'Belum bisa menghubungi pintu masuk. Coba beberapa saat lagi.';return;}sessionStorage.setItem(BTYE_SESSION_KEY,data.token);showSite();}catch(err){console.error('BTYE login failed:',err);error.textContent='Koneksi belum berhasil. Periksa internet lalu coba lagi.';}finally{button.disabled=false;button.textContent='Open my little gift ♡';}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+verifyExistingSession();document.querySelectorAll('.primary').forEach(a=>a.addEventListener('click',()=>document.getElementById('modal').classList.add('show')));
+for(let i=0;i<15;i++){let s=document.createElement('span');s.className='snowflake';s.textContent=['✳','·','❄'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(12+Math.random()*13)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(7+Math.random()*10)+'px';document.body.appendChild(s)}
 </script>
 </body></html>
