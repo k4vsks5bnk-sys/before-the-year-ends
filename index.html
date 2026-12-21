@@ -10,7 +10,6 @@
 /* Fallback visual: kalau sebuah foto gagal dimuat, tampilkan kartu pastel lembut (bukan ikon rusak). */
 function btyeFallback(img){
   if(img.dataset.failed)return;img.dataset.failed='1';
-  var label=(img.getAttribute('alt')||'a little christmas').replace(/&/g,'&amp;').replace(/</g,'&lt;');
   var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfe0"/><stop offset=".55" stop-color="#e8e4ee"/><stop offset="1" stop-color="#d4dfe6"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="200" y="195" text-anchor="middle" font-size="64" fill="#b87583" opacity=".75">✳</text><text x="200" y="245" text-anchor="middle" font-size="17" font-family="Georgia,serif" font-style="italic" fill="#817780">a little christmas friend</text></svg>';
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
@@ -18,14 +17,63 @@ function btyeFallback(img){
 <style>
 :root{--paper:#f5ece5;--paper2:#fffaf4;--ink:#34313b;--muted:#817780;--rose:#b87583;--blue:#9eafc0;--line:#e5d8d0;--green:#66796b;--shadow:0 22px 60px #47343b12}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e8dcd6;color:var(--ink);font-family:'DM Sans',sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#d7c7c7,#eee4dc 55%,#c8d4d8)}.lock-card{width:min(410px,100%);padding:34px 30px 28px;text-align:center;background:#fffaf4;border:1px solid #fff;border-radius:7px;box-shadow:0 24px 80px #51404b20}.lock-card .tiny{font:17px Kalam;color:var(--rose)}.lock-card h1{font:42px Gloock;margin:10px 0 12px;font-weight:400}.lock-card p{color:var(--muted);font-size:13px;line-height:1.8}.lock-card input{width:100%;padding:14px;border:1px solid var(--line);background:#fffdf9;outline:none;text-align:center;letter-spacing:3px;margin:12px 0}.lock-card input:focus{border-color:var(--rose)}.lock-card button{width:100%;padding:14px;border:0;background:var(--ink);color:#fffaf4;font-size:12px;letter-spacing:.04em}.lock-note{font-size:11px!important;margin-top:17px}.lock-error{color:#a54d60!important;min-height:18px}
 .site{max-width:1240px;margin:auto;background:var(--paper);min-height:100vh;overflow:hidden;box-shadow:0 0 80px #4a3b4214}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,78px);background:var(--paper2);border-bottom:1px solid var(--line)}.brand{font:19px Gloock;letter-spacing:.01em}.brand span{color:var(--rose)}.navlinks{display:flex;gap:30px}.navlinks a{text-decoration:none;color:#6d6268;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.navlinks a:hover{color:var(--rose)}
 .hero{min-height:690px;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px clamp(25px,8vw,105px);background:#e6d9d6;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,#e8deda 0%,#e8deda 47%,#d4dce0 100%)}.hero-copy{max-width:470px;z-index:2}.eyebrow,.script{font:17px Kalam;color:var(--rose)}.hero h2{font:clamp(58px,7.5vw,96px)/.96 Gloock;font-weight:400;letter-spacing:-.045em;margin:22px 0 20px}.hero p{max-width:350px;font-size:14px;line-height:1.9;color:#71676e}.primary{display:inline-flex;align-items:center;gap:14px;margin-top:23px;padding:14px 0;border-bottom:1px solid var(--rose);text-decoration:none;color:#76515e;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.hero-art{position:relative;min-height:510px;display:flex;align-items:center;justify-content:center}.hero-photo{position:relative;width:min(390px,90%);height:450px;padding:12px 12px 48px;background:#fffaf4;box-shadow:0 28px 65px #45373b24;transform:rotate(2deg);z-index:2}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;background:#e7dcd7}.photo-caption{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:17px Kalam;color:#74656a}.hero-photo:before{content:"";position:absolute;z-index:3;top:-13px;left:42%;width:78px;height:26px;background:#c98e9a88;transform:rotate(-5deg)}.backdrop-circle{position:absolute;width:390px;height:390px;border-radius:50%;background:#c3d0d3;right:5%;top:8%}.little-note{position:absolute;left:2%;bottom:12%;z-index:4;background:#fff8ed;padding:15px 18px;box-shadow:var(--shadow);font:16px Kalam;transform:rotate(-5deg)}.little-note span{color:var(--rose)}
-.section{padding:100px clamp(22px,8vw,105px);background:var(--paper2)}.section.alt{background:#e8e4e8}.section-head{text-align:center;margin:0 auto 48px;max-width:570px}.section-head h3{font:clamp(36px,5vw,54px) Gloock;font-weight:400;margin:12px 0;color:var(--ink)}.section-head p{font-size:13px;line-height:1.8;color:var(--muted)}.letter-wrap{max-width:720px;margin:auto;position:relative;padding:55px clamp(25px,6vw,68px);background:#fffdf8;border:1px solid #e8ddd3;box-shadow:var(--shadow);transform:rotate(-.35deg)}.letter-wrap:before{content:"";position:absolute;inset:13px;border:1px solid #eee4dc;pointer-events:none}.letter-wrap p{position:relative;font:19px/1.9 Kalam;color:#655c62}.letter-wrap .sign{font:20px Kalam;color:var(--rose);text-align:right;margin-top:35px}
-.gallery-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;max-width:900px;margin:0 auto 28px}.gallery-intro p{max-width:270px;font-size:12px;line-height:1.8;color:var(--muted)}.gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:20px;max-width:960px;margin:auto;align-items:start}.memory-card{background:#fffaf4;padding:10px 10px 18px;box-shadow:var(--shadow)}.memory-card:nth-child(2){margin-top:42px;transform:rotate(1.5deg)}.memory-card:nth-child(3){margin-top:12px;transform:rotate(-1.2deg)}.memory-card img{width:100%;height:285px;object-fit:cover;object-position:center;display:block;background:#e6d9d5}.memory-card:first-child img{height:340px}.memory-card h4{font:23px Gloock;font-weight:400;margin:15px 8px 5px}.memory-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 8px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin:auto}.wish{position:relative;padding:28px 30px;background:#fffaf4;border:1px solid #e7dcd6;min-height:190px}.wish .sticker{font-size:25px;margin-bottom:18px}.wish h4{font:25px Gloock;font-weight:400;margin:0 0 10px}.wish p{font-size:12px;line-height:1.9;color:#786d73;margin:0}.newyear-art{max-width:900px;margin:45px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.newyear-art img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;display:block;background:#ded6d4}.newyear-copy{padding:20px 12px}.newyear-copy .script{font-size:18px}.newyear-copy h4{font:40px Gloock;font-weight:400;margin:10px 0}.newyear-copy p{font-size:13px;line-height:1.9;color:var(--muted)}
+.section{padding:100px clamp(22px,8vw,105px);background:var(--paper2)}.section.alt{background:#e8e4e8}.section-head{text-align:center;margin:0 auto 48px;max-width:570px}.section-head h3{font:clamp(36px,5vw,54px) Gloock;font-weight:400;margin:12px 0;color:var(--ink)}.section-head p{font-size:13px;line-height:1.8;color:var(--muted)}
+
+/* ---- Surat: amplop + kertas ---- */
+.letter-wrap{max-width:720px;margin:auto;position:relative;padding:55px clamp(25px,6vw,68px);background:#fffdf8;border:1px solid #e8ddd3;box-shadow:var(--shadow);transform:rotate(-.35deg)}.letter-wrap:before{content:"";position:absolute;inset:13px;border:1px solid #eee4dc;pointer-events:none}.letter-wrap:after{content:"";position:absolute;top:-13px;left:50%;width:84px;height:26px;margin-left:-42px;background:#9eafc066;transform:rotate(3deg)}.letter-wrap p{position:relative;font:19px/1.9 Kalam;color:#655c62}.letter-wrap .sign{font:20px Kalam;color:var(--rose);text-align:right;margin-top:35px}
+.sealed .letter-wrap{display:none}
+.letter-wrap.show{animation:letterIn .8s both}.letter-wrap.show p{animation:fadeUp .9s both;animation-delay:calc(var(--i,0)*.75s + .35s)}
+@keyframes letterIn{from{opacity:0;transform:translateY(14px) rotate(-.35deg)}to{opacity:1;transform:rotate(-.35deg)}}
+.env-stage{display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:0;padding-bottom:20px;transition:padding .6s}.env-stage.opening{padding-top:80px}.env-stage.gone{display:none}
+.envelope{position:relative;display:block;width:min(330px,86vw);aspect-ratio:3/2;margin-top:24px;border:0;background:none;padding:0;perspective:1000px;-webkit-tap-highlight-color:transparent}
+.env-body{position:absolute;inset:0;background:#f3e6de;border-radius:4px;box-shadow:0 22px 50px #47343b26}
+.env-sheet{position:absolute;left:7%;right:7%;top:7%;height:86%;background:#fffdf8;border:1px solid #eadfd5;transition:transform .9s .35s cubic-bezier(.3,.7,.2,1)}
+.env-front{position:absolute;inset:0;background:#ead8ce;clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:46%;background:#e0cabf;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:3}
+.env-seal{position:absolute;left:50%;top:46%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4687c,#a63f55);color:#ffe9ec;display:grid;place-items:center;font-size:20px;z-index:4;box-shadow:0 4px 10px #5a232e55;transition:opacity .3s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}.envelope.open .env-seal{opacity:0}.envelope.open .env-sheet{transform:translateY(-42%)}
+.envelope:not(.open):hover .env-seal{transform:scale(1.07)}.envelope:focus-visible{outline:2px solid var(--rose);outline-offset:8px}
+.env-hint{font:18px Kalam;color:var(--rose)}
+
+/* ---- Blind box ---- */
+.gallery-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;max-width:900px;margin:0 auto 38px}.gallery-intro p{max-width:270px;font-size:12px;line-height:1.8;color:var(--muted)}
+.bbox-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,4vw,34px);max-width:600px;margin:0 auto 44px}
+.bbox{position:relative;display:block;border:0;background:none;padding:0;text-align:center;color:inherit;-webkit-tap-highlight-color:transparent}
+.bbox:nth-child(1){--c:#f0c6cf;--c2:#e8b4c0;--r:#b9475b;--rot:-3deg}.bbox:nth-child(2){--c:#bdd0dd;--c2:#a9c0d1;--r:#66796b;--rot:2deg;margin-top:14px}.bbox:nth-child(3){--c:#dcd2e8;--c2:#cbbfdc;--r:#b9475b;--rot:-1.5deg}
+.bb-art{position:relative;display:block;width:100%;aspect-ratio:1/1.05;transform-origin:50% 100%;transition:opacity .3s}
+.bb-body{position:absolute;left:8%;right:8%;bottom:0;top:30%;border-radius:5px 5px 8px 8px;background:var(--c);box-shadow:0 16px 30px #47343b22,inset 0 -10px 0 #0000000a}
+.bb-body:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:13%;margin-left:-6.5%;background:var(--r);opacity:.85}
+.bb-q{position:absolute;left:50%;top:58%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fffaf4;display:grid;place-items:center;font:clamp(18px,5vw,30px) Gloock;color:var(--r);z-index:1;box-shadow:0 2px 6px #0001}
+.bb-lid{position:absolute;left:3%;right:3%;top:14%;height:20%;border-radius:5px;background:var(--c2);box-shadow:0 8px 14px #47343b18;z-index:2;transition:transform .5s ease,opacity .5s ease}
+.bb-lid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:11%;margin-left:-5.5%;background:var(--r);opacity:.85}
+.bb-lid:after{content:"";position:absolute;left:50%;top:-78%;width:30%;height:100%;margin-left:-15%;border:4px solid var(--r);border-radius:50%;opacity:.9}
+.bb-thumb{position:absolute;inset:0;display:none;padding:5px 5px 20px;background:#fffaf4;box-shadow:var(--shadow);transform:rotate(var(--rot))}.bb-thumb img{width:100%;height:100%;object-fit:cover;display:block;background:#e6d9d5}
+.bb-label{display:block;margin-top:14px;font:16px Kalam;color:var(--rose)}
+.bbox.shaking .bb-art{animation:shake .5s}.bbox.lift .bb-lid{transform:translateY(-75%) rotate(-16deg);opacity:0}
+.bbox.opened .bb-art{opacity:0;pointer-events:none}.bbox.opened .bb-thumb{display:block;animation:pop .5s both}.bbox.current .bb-thumb{box-shadow:0 0 0 2px var(--rose),var(--shadow)}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-7deg)}35%{transform:rotate(6deg)}55%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.85) rotate(var(--rot))}to{opacity:1;transform:scale(1) rotate(var(--rot))}}
+.spark{position:absolute;left:50%;top:42%;pointer-events:none;font-size:15px;color:var(--rose);z-index:5;animation:burst .95s ease-out forwards}
+@keyframes burst{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(120deg);opacity:0}}
+.stage{max-width:760px;margin:0 auto;min-height:340px;display:grid;grid-template-columns:minmax(0,290px) 1fr;gap:42px;align-items:center}
+.stage-empty{grid-column:1/-1;text-align:center;font:20px Kalam;color:var(--muted)}
+.stage.swap>*{animation:fadeUp .6s both}
+.polaroid{position:relative;margin:0;background:#fffaf4;padding:10px 10px 46px;box-shadow:0 24px 55px #45373b22;transform:rotate(-2.2deg)}
+.polaroid:before{content:"";position:absolute;top:-12px;left:50%;width:76px;height:24px;margin-left:-38px;background:#c98e9a88;transform:rotate(-4deg);z-index:2}
+.polaroid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;display:block;background:#e6d9d5}
+.polaroid .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:18px Kalam;color:#74656a}
+.stage-copy .script{font-size:18px}.stage-copy h4{font:32px Gloock;font-weight:400;margin:6px 0 12px}.stage-copy p{font:19px/1.85 Kalam;color:#655c62;margin:0}
+.save{margin-top:24px;padding:12px 20px;border:1px solid var(--rose);background:transparent;color:#76515e;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.save:hover{background:#b8758310}.save:disabled{opacity:.6;cursor:default}
+
+/* ---- New Year ---- */
+.newyear-art{max-width:900px;margin:45px auto 0;display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:48px;align-items:center}.newyear-art .polaroid{transform:rotate(1.8deg)}.newyear-art .polaroid:before{background:#9eafc080;transform:rotate(3deg)}.newyear-copy{padding:20px 12px}.newyear-copy .script{font-size:18px}.newyear-copy h4{font:40px Gloock;font-weight:400;margin:10px 0}.newyear-copy p{font-size:13px;line-height:1.9;color:var(--muted)}
 .closing{position:relative;text-align:center;padding:105px 25px;background:#34333d;color:#f8eee7;overflow:hidden}.closing:before,.closing:after{content:"✳";position:absolute;color:#c9a7aa55;font-size:130px}.closing:before{left:8%;top:10%}.closing:after{right:9%;bottom:2%}.closing .script{color:#d5a8b0}.closing h3{font:clamp(38px,5.5vw,60px)/1.08 Gloock;font-weight:400;max-width:680px;margin:20px auto}.closing p{font:18px Kalam;color:#e2cfd0}.footer{padding:22px;text-align:center;background:#292832;color:#d7c9c8;font-size:10px;letter-spacing:.08em}.snowflake{position:fixed;top:-20px;color:#fff;opacity:.6;pointer-events:none;z-index:5;animation:fall linear forwards;text-shadow:0 1px 4px #7e6b7766}@keyframes fall{to{transform:translateY(110vh) rotate(160deg);opacity:.08}}.modal{position:fixed;inset:0;z-index:15;background:#25232bcc;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-card{max-width:470px;width:100%;padding:42px 34px;background:#fffaf4;text-align:center;box-shadow:0 20px 70px #0004}.modal-card .envelope{font-size:38px}.modal-card h3{font:36px Gloock;font-weight:400}.modal-card p{font:18px/1.8 Kalam;color:#6e5b6b}.close{border:0;background:var(--ink);color:white;padding:12px 22px;font-size:11px;letter-spacing:.06em}
-@media(max-width:760px){.nav{height:65px;padding:0 18px}.navlinks{gap:13px}.navlinks a{font-size:9px}.brand{font-size:17px}.hero{grid-template-columns:1fr;padding:62px 24px 25px;min-height:0}.hero-copy{max-width:100%}.hero h2{font-size:66px}.hero-art{min-height:420px;margin-top:8px}.hero-photo{width:min(310px,82%);height:370px}.backdrop-circle{width:290px;height:290px;right:4%;top:12%}.little-note{left:0;bottom:8%}.section{padding:72px 22px}.section-head{margin-bottom:35px}.letter-wrap{padding:38px 27px}.letter-wrap p{font-size:17px}.gallery-intro{display:block}.gallery-intro p{max-width:100%}.gallery{grid-template-columns:1fr 1fr;gap:12px}.memory-card:first-child{grid-column:1/-1;width:82%;margin:auto}.memory-card:first-child img{height:auto;aspect-ratio:1/1}.memory-card img{height:220px}.memory-card:nth-child(2),.memory-card:nth-child(3){margin-top:0}.cards,.newyear-art{grid-template-columns:1fr}.newyear-art img{height:auto;aspect-ratio:1/1}.closing{padding:80px 22px}.closing:before{left:-10%;font-size:90px}.closing:after{right:-10%;font-size:90px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snowflake{display:none}}
+@media(max-width:760px){.nav{height:65px;padding:0 18px}.navlinks{gap:13px}.navlinks a{font-size:9px}.brand{font-size:17px}.hero{grid-template-columns:1fr;padding:62px 24px 25px;min-height:0}.hero-copy{max-width:100%}.hero h2{font-size:66px}.hero-art{min-height:420px;margin-top:8px}.hero-photo{width:min(310px,82%);height:370px}.backdrop-circle{width:290px;height:290px;right:4%;top:12%}.little-note{left:0;bottom:8%}.section{padding:72px 22px}.section-head{margin-bottom:35px}.letter-wrap{padding:38px 27px}.letter-wrap p{font-size:17px}.gallery-intro{display:block}.gallery-intro p{max-width:100%}.bb-label{font-size:14px}.bb-lid:after{border-width:3px}.stage{grid-template-columns:1fr;gap:30px;min-height:0}.stage .polaroid{width:min(300px,86%);margin:0 auto}.stage-copy{text-align:center}.newyear-art{grid-template-columns:1fr;gap:34px}.newyear-art .polaroid{width:min(320px,88%);margin:0 auto}.closing{padding:80px 22px}.closing:before{left:-10%;font-size:90px}.closing:after{right:-10%;font-size:90px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snowflake{display:none}.bbox.shaking .bb-art,.spark{animation:none}.letter-wrap.show,.letter-wrap.show p,.stage.swap>*{animation:none}.env-sheet,.env-flap,.env-stage{transition:none}}
 </style>
 </head>
 <body>
@@ -33,9 +81,20 @@ function btyeFallback(img){
 <div class="site">
 <nav class="nav"><div class="brand">before the year ends <span>♡</span></div><div class="navlinks"><a href="#home">Home</a><a href="#christmas">Christmas</a><a href="#newyear">New Year</a></div></nav>
 <header class="hero" id="home"><div class="hero-copy"><div class="eyebrow">a little note before the year ends</div><h2>A little<br>Christmas wish.</h2><p>Nothing big. Just a small page, a few familiar little things, and a warm wish for you this Christmas.</p><a class="primary" href="#letter">unwrap this little note <span>↗</span></a></div><div class="hero-art"><div class="backdrop-circle"></div><div class="hero-photo"><img src="crybaby8.jpg" width="1350" height="1350" fetchpriority="high" decoding="async" alt="Crybaby Santa from the Lonely Christmas series, sitting on a snowy cushion" onerror="btyeFallback(this)"><div class="photo-caption">a little bit of christmas magic</div></div><div class="little-note">for a softer season <span>♡</span></div></div></header>
-<section class="section" id="letter"><div class="section-head"><div class="script">a note, just for you</div><h3>Before anything else...</h3><p>Take your time. There's no rush. ♡</p></div><div class="letter-wrap"><p>Hi,</p><p>Menjelang akhir tahun, aku cuma ingin menyempatkan diri untuk mengirimkan sedikit ucapan baik untukmu.</p><p>Aku harap kamu baik-baik saja, punya banyak hal kecil yang bisa disyukuri, dan selalu dikelilingi orang-orang yang tulus menyayangimu.</p><p>Terima kasih untuk bagian cerita yang pernah kita bagi. Semoga hal-hal baik selalu menemukan jalan ke hidupmu.</p><p class="sign">take care, always ♡</p></div></section>
-<section class="section alt" id="christmas"><div class="gallery-intro"><div><div class="script">a little warmth for your days</div><h3 style="font:46px Gloock;font-weight:400;margin:8px 0">Merry Christmas!</h3></div><p>A few little CRYBABY friends for the season. Just because they make this time of year feel a little sweeter.</p></div><div class="gallery"><article class="memory-card"><img src="crybaby9.jpg" width="1200" height="1199" loading="lazy" decoding="async" alt="Crybaby gingerbread figure holding a candy cane, with a tiny ice cream cone friend" onerror="btyeFallback(this)"><h4>Little Gingerbread</h4><p>One sweet detail for the holidays.</p></article><article class="memory-card"><img src="crybaby3.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Crybaby in a deep red hat and green coat against a red backdrop with glossy hearts" onerror="btyeFallback(this)"><h4>Winter Red</h4><p>A quiet little Christmas scene.</p></article><article class="memory-card"><img src="crybaby1.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Two Crybaby plush charms in pink and red fluffy hoods, joined by a green bow" onerror="btyeFallback(this)"><h4>Two Little Berries</h4><p>A pair that belongs together.</p></article></div><div class="cards" style="margin-top:35px"><article class="wish"><div class="sticker">✳</div><h4>Merry Christmas</h4><p>Semoga Natal kali ini membawa kehangatan, ketenangan, dan kebahagiaan. Semoga ada banyak momen sederhana yang membuatmu tersenyum.</p></article><article class="wish"><div class="sticker">♡</div><h4>A tiny reminder</h4><p>Jangan lupa istirahat, jaga diri, dan beri ruang untuk hal-hal yang membuatmu bahagia. You deserve good things, too.</p></article></div></section>
-<section class="section" id="newyear"><div class="section-head"><div class="script">turning a new page</div><h3>Hello, 2027</h3><p>A new year, a fresh little beginning.</p></div><div class="newyear-art"><img src="crybaby5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Crybaby in a red hood and sheer cape, standing on a pillow in a soft pink room with clouds" onerror="btyeFallback(this)"><div class="newyear-copy"><div class="script">a wish for the year ahead</div><h4>Good things are coming.</h4><p>Semoga tahun yang baru dipenuhi kesempatan baik, langkah yang lebih ringan, dan banyak hal yang berhasil kamu perjuangkan.</p><p>Semoga kamu selalu punya alasan untuk berharap, keberanian untuk mencoba, dan orang-orang baik di sepanjang perjalananmu.</p></div></div></section>
+
+<section class="section" id="letter"><div class="section-head"><div class="script">a note, just for you</div><h3>Before anything else...</h3><p>Take your time. There's no rush. ♡</p></div>
+<div class="env-stage" id="envStage"><button class="envelope" id="envelope" type="button" aria-label="Buka amplop"><span class="env-body"></span><span class="env-sheet"></span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal">♡</span></button><div class="env-hint">tap the seal</div></div>
+<div class="letter-wrap"><p>Hi, Bee,</p><p>Menjelang akhir tahun, aku cuma ingin menyempatkan diri untuk mengirimkan sedikit ucapan baik untukmu.</p><p>Aku harap kamu baik-baik saja, punya banyak hal kecil yang bisa disyukuri, dan selalu dikelilingi orang-orang yang tulus menyayangimu.</p><p>Terima kasih untuk bagian cerita yang pernah kita bagi. Semoga hal-hal baik selalu menemukan jalan ke hidupmu.</p><p class="sign">take care, always ♡</p></div></section>
+
+<section class="section alt" id="christmas"><div class="gallery-intro"><div><div class="script">a little warmth for your days</div><h3 style="font:46px Gloock;font-weight:400;margin:8px 0">Merry Christmas!</h3></div><p>A few little CRYBABY friends for the season. Just because they make this time of year feel a little sweeter.</p></div>
+<div class="bbox-row" id="bboxRow">
+<button class="bbox" type="button" data-i="0" aria-label="Kotak kejutan 1, ketuk untuk membuka"><span class="bb-art"><span class="bb-body"></span><span class="bb-q">?</span><span class="bb-lid"></span></span><span class="bb-thumb"><img alt=""></span><span class="bb-label">tap to open</span></button>
+<button class="bbox" type="button" data-i="1" aria-label="Kotak kejutan 2, ketuk untuk membuka"><span class="bb-art"><span class="bb-body"></span><span class="bb-q">?</span><span class="bb-lid"></span></span><span class="bb-thumb"><img alt=""></span><span class="bb-label">tap to open</span></button>
+<button class="bbox" type="button" data-i="2" aria-label="Kotak kejutan 3, ketuk untuk membuka"><span class="bb-art"><span class="bb-body"></span><span class="bb-q">?</span><span class="bb-lid"></span></span><span class="bb-thumb"><img alt=""></span><span class="bb-label">tap to open</span></button>
+</div>
+<div class="stage" id="stage" aria-live="polite"><p class="stage-empty">pick one. there's no wrong choice ♡</p></div></section>
+
+<section class="section" id="newyear"><div class="section-head"><div class="script">turning a new page</div><h3>Hello, 2027</h3><p>A new year, a fresh little beginning.</p></div><div class="newyear-art"><figure class="polaroid"><img src="crybaby5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Crybaby in a red hood and sheer cape, standing on a pillow in a soft pink room with clouds" onerror="btyeFallback(this)"><figcaption class="cap">hello, 2027 ✳</figcaption></figure><div class="newyear-copy"><div class="script">a wish for the year ahead</div><h4>Good things are coming.</h4><p>Semoga tahun yang baru dipenuhi kesempatan baik, langkah yang lebih ringan, dan banyak hal yang berhasil kamu perjuangkan.</p><p>Semoga kamu selalu punya alasan untuk berharap, keberanian untuk mencoba, dan orang-orang baik di sepanjang perjalananmu.</p></div></div></section>
 <section class="closing"><div class="script">one last little wish ♡</div><h3>Some chapters end, but kindness can stay.</h3><p>Wishing you a gentle Christmas and a beautiful year ahead.</p><div style="font-size:26px;margin-top:25px">✳ &nbsp; ♡ &nbsp; ✳</div></section><footer class="footer">made with a little thought & lots of care · 2026 ♡</footer>
 </div>
 <div class="modal" id="modal"><div class="modal-card"><div class="envelope">✉</div><div class="script">a little surprise</div><h3>For you ♡</h3><p>Semoga kamu selalu menemukan hal-hal kecil yang membuat hari-harimu terasa lebih baik. Merry Christmas and Happy New Year!</p><button class="close" onclick="document.getElementById('modal').classList.remove('show')">close this note</button></div></div>
@@ -48,5 +107,99 @@ async function unlock(){const input=document.getElementById('pass');const button
 document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
 verifyExistingSession();document.querySelectorAll('.primary').forEach(a=>a.addEventListener('click',()=>document.getElementById('modal').classList.add('show')));
 for(let i=0;i<15;i++){let s=document.createElement('span');s.className='snowflake';s.textContent=['✳','·','❄'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(12+Math.random()*13)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(7+Math.random()*10)+'px';document.body.appendChild(s)}
+</script>
+<script>
+/* Surat dalam amplop + blind box + kartu yang bisa disimpan. Terpisah dari kode login di atas. */
+(function(){
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Amplop ---------- */
+  var sec=document.getElementById('letter'),env=document.getElementById('envelope'),envStage=document.getElementById('envStage'),letter=sec.querySelector('.letter-wrap');
+  sec.classList.add('sealed');
+  letter.querySelectorAll('p').forEach(function(p,i){p.style.setProperty('--i',i);});
+  env.addEventListener('click',function(){
+    if(env.classList.contains('open'))return;
+    envStage.classList.add('opening');env.classList.add('open');
+    setTimeout(function(){envStage.classList.add('gone');sec.classList.remove('sealed');letter.classList.add('show');},reduced?150:1600);
+  });
+
+  /* ---------- Blind box ---------- */
+  var items=[
+    {img:'crybaby3.jpg',cap:'Winter Red',alt:'Crybaby in a deep red hat and green coat against a red backdrop with glossy hearts',title:'Merry Christmas',wish:'Semoga Natal kali ini membawa kehangatan, ketenangan, dan kebahagiaan. Semoga ada banyak momen sederhana yang membuatmu tersenyum.'},
+    {img:'crybaby9.jpg',cap:'Little Gingerbread',alt:'Crybaby gingerbread figure holding a candy cane, with a tiny ice cream cone friend',title:'A tiny reminder',wish:'Jangan lupa istirahat, jaga diri, dan beri ruang untuk hal-hal yang membuatmu bahagia. You deserve good things, too.'},
+    {img:'crybaby1.jpg',cap:'Little Cherries',alt:'Two Crybaby plush charms in pink and red fluffy hoods, joined by a green bow',title:'For today',wish:'Semoga hari ini terasa ringan dan hangat untukmu.'}
+  ];
+  var row=document.getElementById('bboxRow'),stage=document.getElementById('stage'),boxes=[].slice.call(row.querySelectorAll('.bbox')),current=-1;
+
+  var preloaded=false;function preload(){if(preloaded)return;preloaded=true;items.forEach(function(it){var im=new Image();im.src=it.img;});}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){preload();io.disconnect();}},{rootMargin:'500px'});io.observe(document.getElementById('christmas'));}else{preload();}
+
+  function burst(box){
+    if(reduced)return;var chars=['✳','♡','·','❄','✳'];
+    for(var k=0;k<10;k++){var s=document.createElement('span');s.className='spark';s.textContent=chars[k%chars.length];
+      s.style.setProperty('--dx',(Math.random()*150-75)+'px');s.style.setProperty('--dy',-(30+Math.random()*90)+'px');s.style.fontSize=(11+Math.random()*10)+'px';
+      box.appendChild(s);(function(n){setTimeout(function(){n.remove();},1000);})(s);}
+  }
+  function show(i){
+    var it=items[i];current=i;
+    boxes.forEach(function(b,k){b.classList.toggle('current',k===i);});
+    stage.classList.remove('swap');stage.innerHTML='';
+    var fig=document.createElement('figure');fig.className='polaroid';
+    var img=document.createElement('img');img.width=1200;img.height=1200;img.alt=it.alt;img.decoding='async';img.onerror=function(){btyeFallback(img);};img.src=it.img;
+    var cap=document.createElement('figcaption');cap.className='cap';cap.textContent=it.cap;fig.appendChild(img);fig.appendChild(cap);
+    var copy=document.createElement('div');copy.className='stage-copy';
+    var sc=document.createElement('div');sc.className='script';sc.textContent='a little wish';
+    var h=document.createElement('h4');h.textContent=it.title;
+    var p=document.createElement('p');p.textContent=it.wish;
+    var btn=document.createElement('button');btn.type='button';btn.className='save';btn.textContent='save this card ♡';
+    btn.addEventListener('click',function(){saveCard(it,img,btn);});
+    copy.appendChild(sc);copy.appendChild(h);copy.appendChild(p);copy.appendChild(btn);
+    stage.appendChild(fig);stage.appendChild(copy);
+    void stage.offsetWidth;stage.classList.add('swap');
+  }
+  function openBox(i){
+    var box=boxes[i];
+    if(box.classList.contains('opened')){show(i);return;}
+    if(box.dataset.busy)return;box.dataset.busy='1';
+    var it=items[i];
+    function reveal(){
+      var t=box.querySelector('.bb-thumb img');t.alt=it.alt;t.onerror=function(){btyeFallback(t);};t.src=it.img;
+      box.classList.add('opened');box.setAttribute('aria-label',it.cap+', ketuk untuk melihat lagi');box.querySelector('.bb-label').textContent=it.cap;
+      show(i);
+      stage.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+    }
+    if(reduced){reveal();return;}
+    box.classList.add('shaking');
+    setTimeout(function(){box.classList.add('lift');burst(box);},450);
+    setTimeout(reveal,850);
+  }
+  boxes.forEach(function(b,i){b.addEventListener('click',function(){openBox(i);});});
+
+  /* ---------- Simpan kartu (PNG) ---------- */
+  function wrap(x,text,maxW){var words=text.split(' '),lines=[],line='';words.forEach(function(w){var t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});if(line)lines.push(line);return lines;}
+  async function saveCard(it,imgEl,btn){
+    btn.disabled=true;var old=btn.textContent;btn.textContent='making your card...';
+    try{
+      try{await Promise.all([document.fonts.load('58px Gloock'),document.fonts.load('42px Kalam')]);}catch(e){}
+      var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+      var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f3e3e0');g.addColorStop(1,'#d9e2e6');x.fillStyle=g;x.fillRect(0,0,W,H);
+      x.save();x.translate(W/2,470);x.rotate(-0.03);
+      x.shadowColor='rgba(70,55,59,.25)';x.shadowBlur=50;x.shadowOffsetY=24;x.fillStyle='#fffaf4';x.fillRect(-350,-360,700,800);x.shadowColor='transparent';
+      if(imgEl.complete&&imgEl.naturalWidth>0){var s=Math.max(640/imgEl.naturalWidth,640/imgEl.naturalHeight),sw=640/s,sh=640/s;x.drawImage(imgEl,(imgEl.naturalWidth-sw)/2,(imgEl.naturalHeight-sh)/2,sw,sh,-320,-330,640,640);}else{x.fillStyle='#e8dfe6';x.fillRect(-320,-330,640,640);}
+      x.fillStyle='#74656a';x.font='42px Kalam, cursive';x.textAlign='center';x.fillText(it.cap,0,405);
+      x.fillStyle='rgba(201,142,154,.6)';x.save();x.rotate(-0.07);x.fillRect(-45,-382,90,32);x.restore();
+      x.restore();
+      x.textAlign='center';x.fillStyle='#34313b';x.font='58px Gloock, serif';x.fillText(it.title,W/2,1010);
+      x.fillStyle='#655c62';x.font='40px Kalam, cursive';
+      var lines=wrap(x,it.wish,860),y=1076;lines.forEach(function(l){x.fillText(l,W/2,y);y+=58;});
+      x.fillStyle='#b87583';x.font='30px Kalam, cursive';x.fillText('for Bee ♡   ·   before the year ends, 2026',W/2,1308);
+      var blob=await new Promise(function(res){c.toBlob(res,'image/png');});
+      if(!blob)throw new Error('no blob');
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='christmas-card-for-bee.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+      btn.textContent='saved ♡';
+    }catch(err){console.error('Save card failed:',err);btn.textContent='belum berhasil, coba lagi';}
+    setTimeout(function(){btn.disabled=false;btn.textContent=old;},2200);
+  }
+})();
 </script>
 </body></html>
